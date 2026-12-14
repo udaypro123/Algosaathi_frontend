@@ -23,7 +23,6 @@ import {
     TableHead,
     TableRow,
     Pagination,
-    CircularProgress,
     Alert,
     Snackbar,
     MenuItem,
@@ -54,6 +53,7 @@ import {
 
 import { addClient, DeleteClient, getAllClient, UpdateClient } from "../api/api";
 import { useGlobalToast } from "../../../common/GlobalToast";
+import Loader from "../../../common/Loader";
 import "../../../css/pagesUnique.css"
 
 
@@ -812,9 +812,10 @@ const OurClient = () => {
                                 md: 3.5,
                             },
                             borderRadius: 4,
-                            color: "#fff",
-                            background:"linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
-                            boxShadow: "0 15px 40px rgba(6,75,102,0.20)",
+                            color: "var(--global-text)",
+                            background: "var(--theme-card-gradient)",
+                            border: "1px solid rgba(255,255,255,0.88)",
+                            boxShadow: "0 8px 24px rgba(63,83,117,0.09)",
                         }}
                     >
 
@@ -1243,18 +1244,7 @@ const OurClient = () => {
                                                 }}
                                             >
 
-                                                <CircularProgress
-                                                    size={32}
-                                                />
-
-                                                <Typography
-                                                    color="text.secondary"
-                                                    sx={{
-                                                        mt: 1.5,
-                                                    }}
-                                                >
-                                                    Loading clients...
-                                                </Typography>
+                                                <Loader compact />
 
                                             </TableCell>
 
@@ -1953,12 +1943,7 @@ const OurClient = () => {
                             }
                             disabled={saving}
                             startIcon={
-                                saving ? (
-                                    <CircularProgress
-                                        size={18}
-                                        color="inherit"
-                                    />
-                                ) : editingClient ? (
+                                editingClient ? (
                                     <EditIcon />
                                 ) : (
                                     <AddIcon />
@@ -2081,16 +2066,7 @@ const OurClient = () => {
                                     handleDelete
                                 }
                                 disabled={deleting}
-                                startIcon={
-                                    deleting ? (
-                                        <CircularProgress
-                                            size={18}
-                                            color="inherit"
-                                        />
-                                    ) : (
-                                        <DeleteIcon />
-                                    )
-                                }
+                                startIcon={<DeleteIcon />}
                                 sx={{
                                     borderRadius: 2,
                                     minWidth: 120,

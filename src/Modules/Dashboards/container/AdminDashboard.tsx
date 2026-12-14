@@ -240,9 +240,10 @@ const AdminDashboard = () => {
                         md: 4,
                     },
                     borderRadius: 5,
-                    color: "#fff",
-                    background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
-                    boxShadow: "0 25px 55px rgba(23,37,84,0.18)",
+                    color: "var(--global-text)",
+                    background: "var(--theme-card-gradient)",
+                    border: "1px solid rgba(255,255,255,0.88)",
+                    boxShadow: "0 8px 24px rgba(63,83,117,0.09)",
                 }}
             >
 
@@ -275,10 +276,10 @@ const AdminDashboard = () => {
                                 mb: 2,
 
                                 color:
-                                    "#fff",
+                                    "var(--theme-accent)",
 
                                 background:
-                                    "rgba(255,255,255,0.12)",
+                                    "rgba(37,99,235,0.08)",
 
                                 fontWeight:
                                     700,
@@ -305,7 +306,7 @@ const AdminDashboard = () => {
                                 mt: 1,
 
                                 color:
-                                    "rgba(255,255,255,0.75)",
+                                    "var(--global-muted)",
 
                                 maxWidth: 650,
 
@@ -328,10 +329,10 @@ const AdminDashboard = () => {
                             height: 80,
 
                             background:
-                                "rgba(255,255,255,0.12)",
+                                "rgba(37,99,235,0.08)",
 
                             border:
-                                "1px solid rgba(255,255,255,0.2)",
+                                "1px solid rgba(37,99,235,0.14)",
                         }}
                     >
                         <AdminPanelSettingsIcon
@@ -415,7 +416,7 @@ const AdminDashboard = () => {
                         <Paper
                             onClick={
                                 item?.title === "Total Survey"
-                                    ? handleNaviagteQuerryPage
+                                    ? handleNaviagteQuerryPage :  item?.title === "Total Users" ? () => navigate("/users") : item?.title === "Video Content" ? () => navigate("/youtubepost")
                                     : undefined
                             }
                             elevation={0}
@@ -902,9 +903,10 @@ const AdminDashboard = () => {
                                 5,
 
                             color:
-                                "#fff",
+                                "var(--global-text)",
 
-                            background: "linear-gradient(90deg, rgb(8, 8, 164) 0%, rgba(25, 25, 158, 1) 60%, rgb(14, 14, 153) 100%)",
+                            background: "var(--theme-card-gradient)",
+                            border: "1px solid rgba(255,255,255,0.88)",
                         }}
                     >
 
@@ -913,7 +915,7 @@ const AdminDashboard = () => {
                                 fontSize: 45,
 
                                 color:
-                                    "#e7e1fe",
+                                    "var(--theme-accent)",
                             }}
                         />
 
@@ -934,7 +936,7 @@ const AdminDashboard = () => {
                                 mt: 1,
 
                                 color:
-                                    "rgba(255,255,255,0.7)",
+                                    "var(--global-muted)",
 
                                 lineHeight:
                                     1.7,

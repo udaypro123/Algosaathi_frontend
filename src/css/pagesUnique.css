@@ -5,7 +5,7 @@
     width: 100%;
     min-height: 100vh;
     padding: 16px;
-    background-color: var(--global-bg);
+    background: var(--global-canvas);
     box-sizing: border-box;
     border-radius: 1rem;
 }
@@ -30,8 +30,9 @@
     max-width: 100%;
     margin: auto;
     border-radius: 1rem;
-    box-shadow: 0px 5px 5px #dee0e0;
-    background-color: white;
+    box-shadow: 0 8px 24px rgba(63, 83, 117, 0.08);
+    background-color: var(--global-surface);
+    border: 1px solid rgba(255, 255, 255, 0.86);
     box-sizing: border-box;
     padding: 16px;
 }
@@ -58,11 +59,8 @@
     display: flex;
     border-radius: 16px;
     margin: 0 auto;
-    background: linear-gradient(
-        90deg,
-        rgb(7, 7, 131) 0%,
-        rgba(25, 25, 158, 1) 60%,
-        rgb(14, 14, 153) 100%
-    );
-    color: #fff;
+    background: var(--theme-card-gradient);
+    border: 1px solid rgba(255, 255, 255, 0.86);
+    box-shadow: 0 8px 24px rgba(63, 83, 117, 0.08);
+    color: var(--global-text);
 }

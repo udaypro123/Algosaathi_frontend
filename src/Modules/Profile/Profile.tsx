@@ -163,18 +163,19 @@ const Profile = () => {
             <Paper
                 elevation={4}
                 sx={{
-                    p: 5,
-                    maxWidth: "80%",
+                    p: { xs: 2, md: 5 },
+                    width: { xs: "100%", md: "80%" },
+                    boxSizing: "border-box",
                     minHeight: 300,
 
                     display: "flex",
 
                     margin: "0 auto",
 
-                    background:
-                        "linear-gradient(135deg,#075d7e,#106477,#096381)",
-
-                    color: "#fff",
+                    background: "var(--theme-card-gradient)",
+                    border: "1px solid rgba(255,255,255,0.88)",
+                    boxShadow: "0 8px 24px rgba(63,83,117,0.09)",
+                    color: "var(--global-text)",
                 }}
             >
 
@@ -475,8 +476,9 @@ const Profile = () => {
                 sx={{
                     m: 4,
                     mt: 2,
-                    p: 4,
-                    maxWidth: "80%",
+                    p: { xs: 2, md: 4 },
+                    width: { xs: "100%", md: "80%" },
+                    boxSizing: "border-box",
                     margin: "0 auto",
                 }}
             >
@@ -551,8 +553,9 @@ const Profile = () => {
                 sx={{
                     m: 4,
                     mt: 2,
-                    p: 4,
-                    maxWidth: "80%",
+                    p: { xs: 2, md: 4 },
+                    width: { xs: "100%", md: "80%" },
+                    boxSizing: "border-box",
                     margin: "0 auto",
                 }}
             >
@@ -622,7 +625,7 @@ const Profile = () => {
 
             <Box
                 sx={{
-                    maxWidth: "80%",
+                    width: { xs: "100%", md: "80%" },
                     margin: "0 auto",
                     marginTop: 4,
                 }}
@@ -707,8 +710,9 @@ const Profile = () => {
                 sx={{
                     m: 4,
                     mt: 2,
-                    p: 4,
-                    maxWidth: "80%",
+                    p: { xs: 2, md: 4 },
+                    width: { xs: "100%", md: "80%" },
+                    boxSizing: "border-box",
                     margin: "0 auto",
                 }}
             >
@@ -780,8 +784,9 @@ const Profile = () => {
                     m: 4,
                     mt: 2,
                     mb: 0,
-                    p: 4,
-                    maxWidth: "80%",
+                    p: { xs: 2, md: 4 },
+                    width: { xs: "100%", md: "80%" },
+                    boxSizing: "border-box",
                     margin: "0 auto",
 
                     borderRadius:

@@ -13,7 +13,6 @@ import {
     DialogTitle,
     Alert,
     Divider,
-    CircularProgress,
     Select,
     MenuItem,
     FormControl,
@@ -385,7 +384,7 @@ const AdminCourseManager = () => {
     return (
         <Box className="containerClass">
             <Box className="SubContainerClass">
-                <Box sx={{ p: 3, borderRadius: 4, background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)", color: "#fff" }}>
+                <Box sx={{ p: 3, borderRadius: 4, background: "var(--theme-card-gradient)", border: "1px solid rgba(255,255,255,0.88)", color: "var(--global-text)", boxShadow: "0 8px 24px rgba(63,83,117,0.09)" }}>
                     <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ justifyContent: "space-between", alignItems: { xs: "stretch", md: "center" } }}>
                         <Box>
                             <Typography variant="overline" sx={{ letterSpacing: 2, opacity: 0.8 }}>
@@ -401,7 +400,7 @@ const AdminCourseManager = () => {
                             color="inherit"
                             startIcon={<AddIcon />}
                             onClick={handleOpenDialog}
-                            sx={{ borderColor: "rgba(255,255,255,0.4)", color: "#fff" }}
+                            sx={{ borderColor: "rgba(37,99,235,0.24)", color: "var(--theme-accent)" }}
                         >
                             Add Course
                         </Button>
@@ -418,8 +417,8 @@ const AdminCourseManager = () => {
                     >
                         <DialogTitle
                             sx={{
-                                background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
-                                color: "#fff",
+                                background: "var(--theme-card-gradient)",
+                                color: "var(--global-text)",
                                 fontWeight: 700,
                             }}
                         >
@@ -652,7 +651,7 @@ const AdminCourseManager = () => {
                                     <Button onClick={handleCloseDialog} variant="outlined" disabled={saving}>
                                         Cancel
                                     </Button>
-                                    <Button type="submit" variant="contained" disabled={saving} startIcon={saving ? <CircularProgress size={18} color="inherit" /> : <CloudUploadIcon />}>
+                                    <Button type="submit" variant="contained" disabled={saving} startIcon={<CloudUploadIcon />}>
                                         {saving ? "Saving..." : editingId ? "Update Course" : "Add Course"}
                                     </Button>
                                 </DialogActions>
@@ -731,7 +730,7 @@ const AdminCourseManager = () => {
 
                         {loading ? (
                             <Box sx={{ py: 6, display: "flex", justifyContent: "center" }}>
-                                <Loader />
+                                <Loader compact />
                             </Box>
                         ) : courses.length === 0 ? (
                             <Typography sx={{ color: "text.secondary", textAlign: "center", py: 4 }}>

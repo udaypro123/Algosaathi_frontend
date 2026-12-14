@@ -56,8 +56,7 @@ const PublicCourseCatalog = () => {
     <Box
       sx={{
         minHeight: "70vh",
-        background:
-          "radial-gradient(circle at 50% 0%, rgba(25, 118, 210, 0.08), transparent 30%), #f5f7fa",
+        background: "#ffffff",
         pt: { xs: 12, md: 14 },
         pb: { xs: 6, md: 10 },
       }}

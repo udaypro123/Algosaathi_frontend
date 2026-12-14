@@ -56,7 +56,7 @@ const CoursesCarousel = ({ upcomingCourses = [], onCourseSelect }: { upcomingCou
         width: "100%",
         overflow: "hidden",
         py: 5,
-        boxShadow: "0px 5px 5px #dee0e0",
+        boxShadow: "0 8px 24px rgba(63, 83, 117, 0.08)",
         borderRadius:".5rem",
       }}
     >
@@ -118,8 +118,8 @@ const CoursesCarousel = ({ upcomingCourses = [], onCourseSelect }: { upcomingCou
                 opacity: Math.abs(position) > 2 ? 0 : 1,
 
                 boxShadow: isCenter
-                  ? "0 12px 30px rgba(22, 3, 129, 0.35)"
-                  : "0 6px 18px rgba(26, 0, 106, 0.25)",
+                  ? "0 8px 24px rgba(63, 83, 117, 0.12)"
+                  : "0 5px 16px rgba(63, 83, 117, 0.08)",
 
                 // border:"1rem solid #272bfb",
                 filter: "brightness(1)",
@@ -127,7 +127,7 @@ const CoursesCarousel = ({ upcomingCourses = [], onCourseSelect }: { upcomingCou
                   "transform 700ms cubic-bezier(0.22, 1, 0.36, 1), width 700ms cubic-bezier(0.22, 1, 0.36, 1), height 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease, box-shadow 700ms ease",
 
                 "&:hover": {
-                  filter: "brightness(0.7)",
+                  filter: "brightness(0.97)",
                 },
               }}
             >
@@ -152,12 +152,14 @@ const CoursesCarousel = ({ upcomingCourses = [], onCourseSelect }: { upcomingCou
                     left: 0,
                     right: 0,
                     p: 1.5,
-                    background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
+                    background: "rgba(244, 247, 251, 0.92)",
+                    backdropFilter: "blur(12px)",
+                    borderTop: "1px solid rgba(255,255,255,0.9)",
                   }}
                 >
                   <Typography
                     sx={{
-                      color: "#fff",
+                      color: "var(--global-text)",
                       fontWeight: 700,
                       fontSize: 16,
                     }}
@@ -188,10 +190,10 @@ const CoursesCarousel = ({ upcomingCourses = [], onCourseSelect }: { upcomingCou
             borderRadius: 1.5,
             px: 2.5,
             fontWeight: 600,
-            background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
+            background: "var(--theme-gradient)",
 
             "&:hover": {
-                  background: "linear-gradient(90deg, rgb(15, 15, 193) 0%, rgb(2, 2, 133) 60%, rgb(50, 50, 210) 100%)",
+                  background: "var(--theme-gradient)",
             },
           }}
         >
@@ -206,10 +208,10 @@ const CoursesCarousel = ({ upcomingCourses = [], onCourseSelect }: { upcomingCou
             borderRadius: 1.5,
             px: 2.5,
             fontWeight: 600,
-           background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
+           background: "var(--theme-gradient)",
 
             "&:hover": {
-                  background: "linear-gradient(90deg, rgb(15, 15, 193) 0%, rgb(2, 2, 133) 60%, rgb(50, 50, 210) 100%)",
+                  background: "var(--theme-gradient)",
             },
           }}
         >

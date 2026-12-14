@@ -54,7 +54,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            background: "linear-gradient(135deg, #f4f9fb 0%, #ffffff 50%, #f2f8fa 100%)",
+            background: "var(--global-canvas)",
             px: 3,
           }}
         >
@@ -62,21 +62,22 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
             sx={{
               maxWidth: 520,
               textAlign: "center",
-              background: "#ffffff",
+              background: "var(--theme-card-gradient)",
+              border: "1px solid rgba(255,255,255,0.88)",
               borderRadius: 4,
-              boxShadow: "0 24px 60px rgba(15, 23, 42, 0.12)",
+              boxShadow: "0 12px 30px rgba(63, 83, 117, 0.1)",
               p: { xs: 4, md: 6 },
             }}
           >
             <Typography
               variant="h4"
-              sx={{ fontWeight: 900, color: "#043b52", mb: 2 }}
+              sx={{ fontWeight: 900, color: "var(--global-text)", mb: 2 }}
             >
               AlgoSaathi is updating
             </Typography>
 
             <Typography
-              sx={{ color: "#475569", lineHeight: 1.8, mb: 3 }}
+              sx={{ color: "var(--global-muted)", lineHeight: 1.8, mb: 3 }}
             >
               {isChunkError
                 ? "We've released a new version of AlgoSaathi. Please reload the page to continue."
@@ -96,7 +97,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
                 startIcon={<RefreshIcon />}
                 onClick={this.handleReload}
                 sx={{
-                  background: "linear-gradient(135deg, #075d7e, #096381)",
+                  background: "var(--theme-gradient)",
                   borderRadius: 2,
                   px: 3,
                   py: 1.2,
@@ -112,8 +113,8 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
                   variant="outlined"
                   onClick={this.handleClearCacheAndReload}
                   sx={{
-                    borderColor: "#075d7e",
-                    color: "#075d7e",
+                    borderColor: "var(--theme-accent)",
+                    color: "var(--theme-accent)",
                     borderRadius: 2,
                     px: 3,
                     py: 1.2,

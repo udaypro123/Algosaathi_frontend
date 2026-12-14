@@ -396,7 +396,7 @@ const Signup = () => {
 
             borderRadius: "13px",
 
-            backgroundColor: "#f8fafc",
+            backgroundColor: "#ffffff",
 
             transition: "all 0.25s ease",
 
@@ -442,7 +442,7 @@ const Signup = () => {
         },
 
         "& .MuiOutlinedInput-input::placeholder": {
-            color: "#94a3b8",
+            color: "#64748b",
             opacity: 1,
         },
 
@@ -458,6 +458,7 @@ const Signup = () => {
 
     return (
         <Box
+            className="auth-page"
             sx={{
                 minHeight: {
                     xs: "auto",
@@ -584,12 +585,13 @@ const Signup = () => {
                 ================================================= */}
 
                 <Box
+                    className="auth-card"
                     sx={{
                         width: "100%",
                         minWidth: 0,
                         boxSizing: "border-box",
-                        fontFamily: "Inter, 'Segoe UI', system-ui, sans-serif",
-                        background: "linear-gradient(155deg, #ffffff 0%, #f9fbff 62%, #f2f7ff 100%)",
+                        fontFamily: "Verdana, Geneva, sans-serif",
+                        background: "rgba(250, 252, 255, 0.96)",
                         borderRadius: {
                             xs: "22px",
                             md: "26px",
@@ -599,12 +601,13 @@ const Signup = () => {
                             sm: 3,
                             md: 3,
                         },
-                        boxShadow: "0 20px 48px rgba(2,6,23,0.16), inset 0 1px 0 rgba(255,255,255,0.95)",
+                        boxShadow: "0 24px 64px rgba(2,6,23,0.42), inset 0 1px 0 rgba(255,255,255,0.98)",
                         position: "relative",
                         overflow: "hidden",
-                        border: "none",
+                        border: "1px solid rgba(255,255,255,0.9)",
+                        backdropFilter: "blur(16px)",
                         "& .MuiTypography-root, & .MuiInputBase-root, & .MuiInputLabel-root, & .MuiButton-root": {
-                            fontFamily: "Inter, 'Segoe UI', system-ui, sans-serif",
+                            fontFamily: "Verdana, Geneva, sans-serif",
                         },
 
                         "&::after": {
@@ -629,7 +632,8 @@ const Signup = () => {
                             px: { xs: 2.5, sm: 3, md: 3 },
                             pt: { xs: 2.5, sm: 3, md: 3 },
                             pb: 2.25,
-                            background: "linear-gradient(135deg, #eff6ff 0%, #f8fbff 65%, #e0f2fe 100%)",
+                            background: "rgba(239, 246, 255, 0.96)",
+                            backdropFilter: "blur(12px)",
                             borderBottom: "none",
                             borderRadius: { xs: "21px 21px 16px 16px", md: "25px 25px 18px 18px" },
                         }}
@@ -660,7 +664,7 @@ const Signup = () => {
                                     width: 42,
                                     height: 42,
                                     borderRadius: "12px",
-                                    display: "flex",
+                                    display: { xs: "none", md: "flex" },
                                     alignItems: "center",
                                     justifyContent: "center",
                                     background: "linear-gradient(135deg,#2563eb,#0284c7)",
@@ -681,7 +685,7 @@ const Signup = () => {
 
                             <Typography
                                 sx={{
-                                    fontSize: 25,
+                                    fontSize: { xs: 22, md: 25 },
 
                                     fontWeight: 700,
 
@@ -739,8 +743,8 @@ const Signup = () => {
                                 textAlign: "center",
 
                                 fontSize: {
-                                    xs: 30,
-                                    sm: 34,
+                                    xs: 26,
+                                    sm: 32,
                                     md: 36,
                                 },
 
@@ -784,7 +788,7 @@ const Signup = () => {
                                 color:
                                     "#64748b",
 
-                                fontSize: 16,
+                                fontSize: { xs: 14, sm: 16 },
                                 fontWeight: 400,
 
                                 mt: 0.8,
@@ -856,15 +860,14 @@ const Signup = () => {
                                     sx={{
                                         color: "#475569",
                                         textAlign: "center",
-                                        fontSize: 14,
-                                        lineHeight: 1.7,
+                                        fontSize: { xs: 13, sm: 14 },
+                                        lineHeight: 1.6,
                                     }}
                                 >
                                     Start by verifying your email. We will send you a one-time code.
                                 </Typography>
 
                                 <TextField
-                                    label="Email address"
                                     name="email"
                                     type="email"
                                     placeholder="you@example.com"
@@ -875,7 +878,9 @@ const Signup = () => {
                                     autoComplete="email"
                                     sx={inputStyles}
                                     slotProps={{
-                                        inputLabel: { shrink: true },
+                                        htmlInput: {
+                                            "aria-label": "Email address",
+                                        },
                                         input: {
                                             startAdornment: (
                                                 <InputAdornment position="start">
@@ -927,7 +932,6 @@ const Signup = () => {
                                 </Typography>
 
                                 <TextField
-                                    label="Verification code"
                                     placeholder="Enter 6-digit code"
                                     value={verificationCode}
                                     onChange={(event) => {
@@ -939,8 +943,8 @@ const Signup = () => {
                                     fullWidth
                                     required
                                     slotProps={{
-                                        inputLabel: { shrink: true },
                                         htmlInput: {
+                                            "aria-label": "Verification code",
                                             inputMode: "numeric",
                                             maxLength: 6,
                                             autoComplete: "one-time-code",
@@ -1045,7 +1049,6 @@ const Signup = () => {
                                     }}
                                 >
                                     <TextField
-                                        label="First name"
                                         name="firstName"
                                         placeholder="Enter first name"
                                         value={
@@ -1060,11 +1063,9 @@ const Signup = () => {
                                             inputStyles
                                         }
                                         slotProps={{
-                                            inputLabel: {
-                                                shrink:
-                                                    true,
+                                            htmlInput: {
+                                                "aria-label": "First name",
                                             },
-
                                             input: {
                                                 startAdornment:
                                                     (
@@ -1093,7 +1094,6 @@ const Signup = () => {
                                     }}
                                 >
                                     <TextField
-                                        label="Last name"
                                         name="lastName"
                                         placeholder="Enter last name"
                                         value={
@@ -1107,9 +1107,8 @@ const Signup = () => {
                                             inputStyles
                                         }
                                         slotProps={{
-                                            inputLabel: {
-                                                shrink:
-                                                    true,
+                                            htmlInput: {
+                                                "aria-label": "Last name",
                                             },
                                         }}
                                     />
@@ -1139,7 +1138,6 @@ const Signup = () => {
                                     }}
                                 >
                                     <TextField
-                                        label="Phone number"
                                         name="phoneNumber"
                                         type="tel"
                                         placeholder="+91 9876543210"
@@ -1155,11 +1153,9 @@ const Signup = () => {
                                             inputStyles
                                         }
                                         slotProps={{
-                                            inputLabel: {
-                                                shrink:
-                                                    true,
+                                            htmlInput: {
+                                                "aria-label": "Phone number",
                                             },
-
                                             input: {
                                                 startAdornment:
                                                     (
@@ -1200,7 +1196,6 @@ const Signup = () => {
                                     }}
                                 >
                                     <TextField
-                                        label="Password"
                                         name="password"
                                         type={
                                             showPassword
@@ -1220,11 +1215,9 @@ const Signup = () => {
                                             inputStyles
                                         }
                                         slotProps={{
-                                            inputLabel: {
-                                                shrink:
-                                                    true,
+                                            htmlInput: {
+                                                "aria-label": "Password",
                                             },
-
                                             input: {
                                                 startAdornment:
                                                     (
@@ -1361,7 +1354,6 @@ const Signup = () => {
                                     }}
                                 >
                                     <TextField
-                                        label="Confirm password"
                                         name="confirmPassword"
                                         type={
                                             showConfirmPassword
@@ -1386,11 +1378,9 @@ const Signup = () => {
                                             inputStyles
                                         }
                                         slotProps={{
-                                            inputLabel: {
-                                                shrink:
-                                                    true,
+                                            htmlInput: {
+                                                "aria-label": "Confirm password",
                                             },
-
                                             input: {
                                                 startAdornment:
                                                     (
@@ -1505,6 +1495,7 @@ const Signup = () => {
                                 }}
                             >
                                 <Button
+                                    className="auth-primary-action"
                                     type="submit"
                                     fullWidth
                                     variant="contained"
@@ -1594,11 +1585,12 @@ const Signup = () => {
                     ================================================= */}
 
                     <Typography
+                        className="auth-card__switch"
                         sx={{
                             textAlign:
                                 "center",
 
-                            fontSize: 15.5,
+                            fontSize: { xs: 14, sm: 15.5 },
 
                             color:
                                 "#64748b",
@@ -1645,9 +1637,9 @@ const Signup = () => {
                                 "center",
 
                             color:
-                                "#94a3b8",
+                                "#52617a",
 
-                            fontSize: 12.5,
+                            fontSize: { xs: 11.5, sm: 12.5 },
 
                             mt:
                                 1.5,

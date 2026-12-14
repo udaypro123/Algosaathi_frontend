@@ -6,27 +6,33 @@ import {
     ListItemText,
     Typography,
     Divider,
-    IconButton,
-    Tooltip
+    Button,
+    Tooltip,
+    Drawer
 } from "@mui/material";
 
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import BookIcon from "@mui/icons-material/Book";
 import SchoolIcon from "@mui/icons-material/School";
+import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
 import YouTubeIcon from '@mui/icons-material/YouTube';
 import PaletteIcon from '@mui/icons-material/Palette';
 import NewspaperIcon from "@mui/icons-material/Newspaper";
 import GroupAddIcon from '@mui/icons-material/GroupAdd';
 import RouteRoundedIcon from '@mui/icons-material/RouteRounded';
 import LogoutIcon from "@mui/icons-material/Logout";
-import logo from "../assets/gene-structure-svgrepo-com.svg"
-
+import AccountCircleOutlinedIcon from "@mui/icons-material/AccountCircleOutlined";
 import { NavLink, useNavigate } from "react-router-dom";
 import { getUserRole, clearAuthData } from "../utils/auth";
 import type { JSX } from "@emotion/react/jsx-runtime";
 import { type Role, Roles } from "../redux/auth/authTypes";
 
 const drawerWidth = 260;
+
+type SidebarProps = {
+    mobileOpen: boolean;
+    onMobileClose: () => void;
+};
 
 const menuItems: Array<{
     name: string;
@@ -40,28 +46,11 @@ const menuItems: Array<{
             icon: <DashboardIcon />,
             allowedRoles: [Roles.USERS, Roles.ADMIN, Roles.STUDENT]
         },
+       
         {
-            name: "Courses",
-            path: "/courses",
-            icon: <BookIcon />,
-            allowedRoles: [Roles.STUDENT]
-        },
-        {
-            name: "Roadmaps",
-            path: "/roadmaps",
-            icon: <RouteRoundedIcon />,
-            allowedRoles: [Roles.USERS, Roles.ADMIN, Roles.STUDENT]
-        },
-        {
-            name: "You Tube",
-            path: "/youtubepost",
-            icon: <YouTubeIcon />,
-            allowedRoles: [Roles.ADMIN, Roles.STUDENT]
-        },
-        {
-            name: "Template Manager",
-            path: "/admin/templates",
-            icon: <PaletteIcon />,
+            name: "Users",
+            path: "/users",
+            icon: <PeopleAltIcon />,
             allowedRoles: [Roles.ADMIN]
         },
         {
@@ -71,9 +60,41 @@ const menuItems: Array<{
             allowedRoles: [Roles.ADMIN]
         },
         {
+            name: "Courses",
+            path: "/courses",
+            icon: <BookIcon />,
+            allowedRoles: [Roles.STUDENT]
+        },
+        {
+            name: "You Tube",
+            path: "/youtubepost",
+            icon: <YouTubeIcon />,
+            allowedRoles: [Roles.ADMIN, Roles.STUDENT]
+        },
+
+
+        {
+            name: "User Survey",
+            path: "/users-survey",
+            icon: <GroupAddIcon />,
+            allowedRoles: [Roles.ADMIN]
+        },
+        {
+            name: "Roadmaps",
+            path: "/roadmaps",
+            icon: <RouteRoundedIcon />,
+            allowedRoles: [Roles.USERS, Roles.ADMIN, Roles.STUDENT]
+        },
+        {
             name: "Roadmap Manager",
             path: "/admin/roadmaps",
             icon: <RouteRoundedIcon />,
+            allowedRoles: [Roles.ADMIN]
+        },
+        {
+            name: "Template Manager",
+            path: "/admin/templates",
+            icon: <PaletteIcon />,
             allowedRoles: [Roles.ADMIN]
         },
         {
@@ -87,10 +108,16 @@ const menuItems: Array<{
             path: "/addNews",
             icon: <NewspaperIcon />,
             allowedRoles: [Roles.ADMIN]
-        }
+        },
+         {
+            name: "My Profile",
+            path: "/my-profile",
+            icon: <AccountCircleOutlinedIcon />,
+            allowedRoles: [Roles.USERS, Roles.ADMIN, Roles.STUDENT]
+        },
     ];
 
-const Sidebar = () => {
+const Sidebar = ({ mobileOpen, onMobileClose }: SidebarProps) => {
     const navigate = useNavigate();
     const userRole = getUserRole();
     const visibleItems = menuItems.filter((item) => {
@@ -105,29 +132,24 @@ const Sidebar = () => {
 
 
 
-    return (
+    const drawerContent = (
         <Box
             sx={{
                 width: drawerWidth,
-                minWidth: drawerWidth,
-                height: "100vh",
-                position: "fixed",
-                left: 0,
-                top: 0,
-                zIndex: 1200,
+                height: "100dvh",
+                minHeight: 0,
                 display: "flex",
                 flexDirection: "column",
-                background: "white",
-                color: "#fff",
-                // boxShadow: "2px 0 8px rgba(0,0,0,0.08)",
-                // borderRight: "1px solid rgba(0,0,0,0.06)"
+                background: "var(--global-surface)",
+                color: "var(--global-text)",
+                borderRight: "1px solid rgba(255,255,255,0.88)",
             }}
         >
             <Box
                 sx={{
-                    background: "#f5f7fa",
-                    borderBottom: "3px solid rgb(255, 255, 255)",
-                    boxShadow:" rgba(17, 3, 120, 0.04) 0px 60px 40px 7px",
+                    background: "rgba(242,246,251,0.88)",
+                    borderBottom: "1px solid rgba(148,163,184,.2)",
+                    boxShadow: "0 4px 12px rgba(63,83,117,.06)",
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
@@ -135,55 +157,6 @@ const Sidebar = () => {
                     minHeight: 72
                 }}
             >
-                {/* <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, }}>
-                    <Typography
-                        variant="h5"
-                        sx={{
-                            fontWeight: 900,
-                            letterSpacing: 1,
-                            display: "flex",
-                            overflow: "hidden",
-                            textDecoration: "none",
-                            fontSize: { xs: 20, md: 25 },
-                            color: "inherit",
-                            whiteSpace: "nowrap",
-                        }}
-                    >
-                        {"AlgoSaathi".split("").map((char, index) => {
-                            const isAlgo = index < 4;
-                            return (
-                                <Box
-                                    component="span"
-                                    key={index}
-                                    sx={{
-                                        display: "inline-block",
-                                        color: isAlgo ? "#fefefe" : "#ea580c",
-                                        opacity: 0,
-                                        fontStyle: "italic",
-                                        transform: "translateY(18px)",
-                                        animation: "letterAppear 3s ease-in-out infinite",
-                                        animationDelay: `${index * .5}s`,
-                                        "@keyframes letterAppear": {
-                                            "0%": { opacity: 0, transform: "translateY(18px)" },
-                                            "15%": { opacity: 1, transform: "translateY(0)" },
-                                            "70%": { opacity: 1, transform: "translateY(0)" },
-                                            "100%": { opacity: 0, transform: "translateY(-18px)" },
-                                        },
-                                    }}
-                                >
-                                    {char}
-                                </Box>
-                            );
-                        })}
-                    </Typography>
-                    <img
-                        src={logo}
-                        alt="Logo"
-                        style={{ width: "2.5rem", height: "2.5rem", marginLeft: "0.5rem" }}
-                    />
-                </Box> */}
-
-
                 <Box
                     sx={{
                         display: "flex",
@@ -191,36 +164,12 @@ const Sidebar = () => {
                         gap: 1,
                     }}
                 >
-                    <Typography
-                        sx={{
-                            fontWeight: 900,
-                            letterSpacing: 1,
-                            fontSize: { xs: 18, md: 22 },
-                            fontStyle: "italic",
-
-                            // backgroundImage: `url(${geneStructure})`,
-                            // backgroundSize: "contain",
-                            // backgroundPosition: "center",
-                            // backgroundRepeat: "no-repeat",
-
-                            // WebkitBackgroundClip: "text",
-                            // WebkitTextFillColor: "transparent",
-                            backgroundClip: "text",
-                            color:"#0d0262",
-                            display: "flex",
-                        }}
-                    >
-                        AlgoSaathi
-                    </Typography>
-
-                    <img
-                        src={logo}
-                        alt="Logo"
-                        style={{
-                            width: "2.4rem",
-                            height: "2.4rem",
-                            marginLeft:"1rem"
-                        }}
+                    <Box
+                        component="img"
+                        src="/logo.png"
+                        alt="AlgoSaathi"
+                        className="app-brand-logo"
+                        sx={{ width: 52, height: 52 }}
                     />
                 </Box>
             </Box>
@@ -228,6 +177,7 @@ const Sidebar = () => {
             <Box
                 sx={{
                     flexGrow: 1,
+                    minHeight: 0,
                     overflowY: "auto",
                     py: 1,
                     "&::-webkit-scrollbar": { width: "4px" },
@@ -240,43 +190,51 @@ const Sidebar = () => {
                             key={item.path}
                             component={NavLink}
                             to={item.path}
+                            onClick={onMobileClose}
                             sx={{
                                 margin: "4px 0",
                                 borderRadius: "10px",
                                 py: 1,
                                 px: 1.5,
                                 "&.active": {
-                                    background: "#e3f2fd",
-                                    color: "#0d47a1",
+                                    background: "var(--theme-gradient)",
+                                    color: "#ffffff",
                                     "& .MuiListItemIcon-root": {
-                                        color: "#1565c0"
+                                        color: "#ffffff"
                                     },
                                     "& .MuiListItemText-primary": {
-                                        color: "#0d47a1",
+                                        color: "#ffffff",
                                         fontWeight: 700
                                     }
                                 },
+                                "&.active:hover": {
+                                    background: "var(--theme-gradient)",
+                                    color: "#ffffff",
+                                    "& .MuiListItemIcon-root, & .MuiListItemText-primary": {
+                                        color: "#ffffff"
+                                    }
+                                },
                                 "&:hover": {
-                                    background: "#f0f7ff",
+                                    background: "var(--theme-card-gradient)",
                                     "& .MuiListItemIcon-root": {
-                                        color: "#1976d2"
+                                        color: "var(--theme-accent)"
                                     },
                                     "& .MuiListItemText-primary": {
-                                        color: "#1565c0"
+                                        color: "var(--theme-accent)"
                                     }
                                 }
                             }}
                         >
                             <ListItemIcon
                                 sx={{
-                                    color: "#1976d2",
+                                    color: "var(--theme-accent)",
                                     minWidth: 40
                                 }}
                             >
                                 {item.icon}
                             </ListItemIcon>
                             <ListItemText
-                                sx={{ color: "#0d47a1" }}
+                                sx={{ color: "var(--global-text)" }}
                                 primary={item.name}
                             />
                         </ListItemButton>
@@ -286,27 +244,76 @@ const Sidebar = () => {
 
             <Divider sx={{ borderColor: "rgba(0,0,0,0.08)" }} />
 
-            <Box sx={{ p: 1.5 }}>
+            <Box
+                sx={{
+                    flexShrink: 0,
+                    position: "sticky",
+                    bottom: 0,
+                    zIndex: 1,
+                    p: 1.5,
+                    pb: "calc(12px + env(safe-area-inset-bottom))",
+                    bgcolor: "#fff",
+                    boxShadow: "0 -4px 12px rgba(15, 23, 42, 0.06)",
+                }}
+            >
                 <Tooltip title="Sign Out">
-                    <IconButton
+                    <Button
                         onClick={handleLogout}
+                        startIcon={<LogoutIcon fontSize="small" />}
                         sx={{
                             width: "100%",
                             justifyContent: "flex-start",
                             gap: 1,
                             px: 1.5,
                             py: 1,
+                            minHeight: 48,
                             borderRadius: "10px",
                             color: "#d32f2f",
                             "&:hover": { background: "#ffebee" }
                         }}
                     >
-                        <LogoutIcon fontSize="small" />
-                        <Typography variant="body2" sx={{ fontWeight: 600 }}>Sign Out</Typography>
-                    </IconButton>
+                        <Typography variant="body2" sx={{ color: "inherit", fontWeight: 700 }}>
+                            Sign Out
+                        </Typography>
+                    </Button>
                 </Tooltip>
             </Box>
         </Box>
+    );
+
+    return (
+        <>
+            <Box
+                sx={{
+                    width: drawerWidth,
+                    height: "100vh",
+                    position: "fixed",
+                    left: 0,
+                    top: 0,
+                    zIndex: 1200,
+                    display: { xs: "none", md: "block" },
+                }}
+            >
+                {drawerContent}
+            </Box>
+            <Drawer
+                variant="temporary"
+                open={mobileOpen}
+                onClose={onMobileClose}
+                ModalProps={{ keepMounted: true }}
+                sx={{
+                    display: { xs: "block", md: "none" },
+                    "& .MuiDrawer-paper": {
+                        width: drawerWidth,
+                        boxSizing: "border-box",
+                        height: "100dvh",
+                        display: "flex",
+                    },
+                }}
+            >
+                {drawerContent}
+            </Drawer>
+        </>
     );
 };
 

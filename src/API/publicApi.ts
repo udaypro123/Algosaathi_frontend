@@ -1,4 +1,5 @@
 import axios from "axios";
+import { reportApiFailure } from "../common/apiRequestTracker";
 
 const publicApi = axios.create({
     baseURL: import.meta.env.VITE_API_URL || "/api",
@@ -10,6 +11,7 @@ publicApi.interceptors.response.use(
 
     (error) => {
         console.error("Public API request failed", error.response?.status ?? "Network error");
+        reportApiFailure(error);
 
         return Promise.reject(error);
     }

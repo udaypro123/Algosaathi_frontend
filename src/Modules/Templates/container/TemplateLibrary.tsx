@@ -184,7 +184,7 @@ const TemplateLibrary = () => {
 
     if(loading){
         return <>
-            <Loader/>
+            <Loader compact />
         </>
     }
 

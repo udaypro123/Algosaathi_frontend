@@ -4,6 +4,7 @@ import DashboardLayout from "../layOut/DashboardLayout";
 import ProtectedRoute from "../routes/ProtectedRoute";
 import PublicRoute from "../routes/PublicRoute";
 import AuthLayout from "../Modules/Auth/AuthLayOut";
+import PasswordRecovery from "../Modules/Auth/PasswordRecovery";
 import { Roles } from "../redux/auth/authTypes";
 
 
@@ -14,6 +15,7 @@ const Dashboard = lazyWithRetry(() => import("../Modules/Dashboards/container/Da
 
 const AdminTemplateManager = lazyWithRetry(() => import("../Modules/Templates/container/AdminTemplateManager"));
 const AdminCourseManager = lazyWithRetry(() => import("../Modules/AdminPannel/container/AdminCourseManager"));
+const AdminUsersPage = lazyWithRetry(() => import("../Modules/AdminPannel/container/AdminUsersPage"));
 const OurClient = lazyWithRetry(() => import("../Modules/AdminPannel/container/OurClient"));
 const AddNews = lazyWithRetry(() => import("../Modules/News/AddNews"));
 const Feature = lazyWithRetry(() => import("../Modules/Feature/Feature"));
@@ -22,6 +24,7 @@ const PublicCourseCatalog = lazyWithRetry(() => import("../Modules/Courses/Publi
 const Contact = lazyWithRetry(() => import("../Modules/Contact/Contact"));
 const News = lazyWithRetry(() => import("../Modules/News/News"));
 const Profile = lazyWithRetry(() => import("../Modules/Profile/Profile"));
+const UserAccountProfile = lazyWithRetry(() => import("../Modules/Profile/UserAccountProfile"));
 const YoutubePost = lazyWithRetry(() => import("../Modules/AdminPannel/container/YoutubePost"));
 const SendQuery = lazyWithRetry(() => import("../common/SendQuery"));
 const AdminSurveyPage = lazyWithRetry(() => import("../Modules/AdminPannel/container/AdminSurveyPage"));
@@ -109,6 +112,32 @@ export const router = createBrowserRouter([
                             canonical="https://algosaathi.com/login"
                         />
                         <AuthLayout />
+                    </>
+                )
+            },
+            {
+                path: "/forgot-password",
+                element: (
+                    <>
+                        <SEO
+                            title="Forgot Password"
+                            description="Request a secure password reset link for your AlgoSaathi account."
+                            canonical="https://algosaathi.com/forgot-password"
+                        />
+                        <PasswordRecovery />
+                    </>
+                )
+            },
+            {
+                path: "/reset-password/:token",
+                element: (
+                    <>
+                        <SEO
+                            title="Reset Password"
+                            description="Set a new password for your AlgoSaathi account."
+                            canonical="https://algosaathi.com/reset-password"
+                        />
+                        <PasswordRecovery />
                     </>
                 )
             },
@@ -275,6 +304,19 @@ export const router = createBrowserRouter([
                         )
                     },
                     {
+                        path: "my-profile",
+                        element: (
+                            <>
+                                <SEO
+                                    title="My Profile"
+                                    description="View your account details and profile information."
+                                    canonical="https://algosaathi.com/my-profile"
+                                />
+                                <UserAccountProfile />
+                            </>
+                        )
+                    },
+                    {
                         path: "youtubepost",
                         element: (
                             <>
@@ -284,19 +326,6 @@ export const router = createBrowserRouter([
                                     canonical="https://algosaathi.com/youtubepost"
                                 />
                                 <YoutubePost />
-                            </>
-                        )
-                    },
-                    {
-                        path: "users-survey",
-                        element: (
-                            <>
-                                <SEO
-                                    title="User Survey"
-                                    description="Review user survey insights and platform feedback for AlgoSaathi."
-                                    canonical="https://algosaathi.com/users-survey"
-                                />
-                                <AdminSurveyPage />
                             </>
                         )
                     },
@@ -337,6 +366,32 @@ export const router = createBrowserRouter([
             {
                 element: <DashboardLayout />,
                 children: [
+                    {
+                        path: "users",
+                        element: (
+                            <>
+                                <SEO
+                                    title="Users"
+                                    description="View registered AlgoSaathi users."
+                                    canonical="https://algosaathi.com/users"
+                                />
+                                <AdminUsersPage />
+                            </>
+                        )
+                    },
+                    {
+                        path: "users-survey",
+                        element: (
+                            <>
+                                <SEO
+                                    title="User Survey"
+                                    description="Review user survey insights and platform feedback for AlgoSaathi."
+                                    canonical="https://algosaathi.com/users-survey"
+                                />
+                                <AdminSurveyPage />
+                            </>
+                        )
+                    },
                     {
                         path: "admin/templates",
                         element: (

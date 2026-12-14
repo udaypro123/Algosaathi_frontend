@@ -9,7 +9,6 @@ import {
     CardContent,
     CardMedia,
     Chip,
-    CircularProgress,
     Dialog,
     DialogActions,
     DialogTitle,
@@ -44,6 +43,7 @@ import {
     updateNews,
 } from "./api.ts/api";
 import "../../css/pagesUnique.css"
+import Loader from "../../common/Loader";
 
 const DEFAULT_NEWS_IMAGE =
     "https://res.cloudinary.com/dyxmtrlqg/image/upload/v1792822562/template-images/iv40i5ftwbxqtp7toy7r.jpg";
@@ -896,7 +896,8 @@ const AddNews = () => {
                             xs: "column",
                             md: "row",
                         },
-                        background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
+                        background: "var(--theme-card-gradient)",
+                        border: "1px solid rgba(255,255,255,0.88)",
                         gap: 2,
                     }}
                 >
@@ -913,7 +914,7 @@ const AddNews = () => {
                             variant="h4"
                             sx={{
                                 fontWeight: 700,
-                                color: "white",
+                                color: "var(--global-text)",
                             }}
                         >
                             News Management
@@ -1023,15 +1024,15 @@ const AddNews = () => {
                 >
                     <DialogTitle
                         sx={{
-                            background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
-                            color: "#fff",
+                            background: "var(--theme-card-gradient)",
+                            color: "var(--global-text)",
                             fontWeight: 700,
                             display: "flex",
                             alignItems: "center",
                             gap: 1,
                         }}
                     >
-                        <Newspaper sx={{ color: "#fff" }} />
+                        <Newspaper sx={{ color: "var(--theme-accent)" }} />
                         {editingNewsId ? "Edit News" : "Add News"}
                     </DialogTitle>
 
@@ -1887,16 +1888,9 @@ const AddNews = () => {
                                 }}
                             >
 
-                                {loading ? (
-
-                                    <CircularProgress
-                                        size={24}
-                                        color="inherit"
-                                    />
-
-                                ) : (
-                                    editingNewsId ? "Update News" : "Publish News"
-                                )}
+                                {loading
+                                    ? editingNewsId ? "Updating..." : "Publishing..."
+                                    : editingNewsId ? "Update News" : "Publish News"}
 
                             </Button>
 
@@ -2055,7 +2049,7 @@ const AddNews = () => {
                             }}
                         >
 
-                            <CircularProgress />
+                            <Loader compact />
 
                         </Box>
 

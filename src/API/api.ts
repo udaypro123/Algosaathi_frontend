@@ -1,4 +1,5 @@
 import axios from "axios";
+import { reportApiFailure } from "../common/apiRequestTracker";
 
 const api = axios.create({
     baseURL: import.meta.env.VITE_API_URL || "/api",
@@ -27,6 +28,8 @@ api.interceptors.response.use(
             ?.split("?")[0]
             ?.replace(/\/$/, "");
         const isLoginRequest = requestPath?.endsWith("/auth/login");
+
+        reportApiFailure(error);
 
         if (error.response?.status === 401 && !isLoginRequest) {
             localStorage.removeItem("token");

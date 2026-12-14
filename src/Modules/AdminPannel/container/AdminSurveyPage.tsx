@@ -6,7 +6,6 @@ import {
     Stack,
     Button,
     Chip,
-    CircularProgress,
     Alert,
     Divider,
 } from "@mui/material";
@@ -20,7 +19,10 @@ import MessageOutlinedIcon from "@mui/icons-material/MessageOutlined";
 
 import { useNavigate } from "react-router-dom";
 import { getAllUsersQuery } from "../api/api"; // apne actual path ke according change karo
+import Loader from "../../../common/Loader";
 
+const dashboardBackground = "#ffffff";
+const dashboardAccent = "var(--theme-accent)";
 
 const AdminSurveyPage = () => {
 
@@ -66,7 +68,7 @@ const AdminSurveyPage = () => {
 
 
     const handleBack = () => {
-        navigate("/admin-dashboard");
+        navigate("/dashboard");
     };
 
 
@@ -77,9 +79,9 @@ const AdminSurveyPage = () => {
                 minHeight: "100vh",
                 maxWidth: "95%",
                 margin: "0 auto",
-                background: "var(--global-bg)",
+                background: dashboardBackground,
                 borderRadius: ".5rem",
-                border: "1px solid rgba(10, 130, 177, 0.34)",
+                border: "1px solid rgba(25, 25, 158, 0.12)",
                 p: {
                     xs: 2,
                     md: 4,
@@ -105,11 +107,9 @@ const AdminSurveyPage = () => {
 
                     borderRadius: 4,
 
-                    border:
-                        "1px solid rgba(7,93,126,0.10)",
-
-                    background:
-                        "#ffffff",
+                    border: "1px solid rgba(255,255,255,0.88)",
+                    background: "var(--theme-card-gradient)",
+                    boxShadow: "0 8px 24px rgba(63,83,117,0.09)",
                 }}
             >
 
@@ -136,7 +136,7 @@ const AdminSurveyPage = () => {
                             variant="h4"
                             sx={{
                                 fontWeight: 900,
-                                color: "#075d7e",
+                                color: "var(--global-text)",
                             }}
                         >
                             User Surveys
@@ -144,9 +144,9 @@ const AdminSurveyPage = () => {
 
                         <Typography
                             variant="body2"
-                            color="text.secondary"
                             sx={{
                                 mt: 0.5,
+                                color: "rgba(255,255,255,0.75)",
                             }}
                         >
                             View all queries submitted
@@ -166,13 +166,12 @@ const AdminSurveyPage = () => {
                             borderRadius: 2,
                             textTransform: "none",
                             fontWeight: 700,
-                            borderColor: "#075d7e",
-                            color: "#075d7e",
+                            borderColor: "rgba(255,255,255,0.7)",
+                            color: "#ffffff",
 
                             "&:hover": {
-                                borderColor: "#043b52",
-                                background:
-                                    "rgba(7,93,126,0.05)",
+                                borderColor: "#ffffff",
+                                background: "rgba(255,255,255,0.12)",
                             },
                         }}
                     >
@@ -229,11 +228,7 @@ const AdminSurveyPage = () => {
                     }}
                 >
 
-                    <CircularProgress
-                        sx={{
-                            color: "#075d7e",
-                        }}
-                    />
+                    <Loader compact />
 
                 </Box>
 
@@ -327,14 +322,14 @@ const AdminSurveyPage = () => {
 
                                         borderRadius: 4,
 
-                                        border: "1px solid rgba(7,93,126,0.10)",
+                                        border: "1px solid rgba(25,25,158,0.10)",
 
                                         transition:
                                             "all 0.25s ease",
 
                                         "&:hover": {
                                             boxShadow:
-                                                "0 12px 30px rgba(7,93,126,0.08)",
+                                                "0 12px 30px rgba(25,25,158,0.08)",
                                             transform:
                                                 "translateY(-2px)",
                                         },
@@ -381,7 +376,7 @@ const AdminSurveyPage = () => {
                                                         "center",
 
                                                     background:
-                                                        "linear-gradient(135deg,#075d7e,#14b8a6)",
+                                                        "linear-gradient(135deg,#000052,#19199e)",
 
                                                     color: "#fff",
                                                 }}
@@ -431,10 +426,10 @@ const AdminSurveyPage = () => {
                                                     "capitalize",
 
                                                 color:
-                                                    "#075d7e",
+                                                    dashboardAccent,
 
                                                 background:
-                                                    "#e8f7f8",
+                                                    "#ececff",
                                             }}
                                         />
 
@@ -474,7 +469,7 @@ const AdminSurveyPage = () => {
                                             <PhoneIcon
                                                 sx={{
                                                     color:
-                                                        "#075d7e",
+                                                        dashboardAccent,
                                                     fontSize: 21,
                                                 }}
                                             />
@@ -514,7 +509,7 @@ const AdminSurveyPage = () => {
                                             <EmailOutlinedIcon
                                                 sx={{
                                                     color:
-                                                        "#075d7e",
+                                                        dashboardAccent,
                                                     fontSize: 21,
                                                 }}
                                             />
@@ -562,7 +557,7 @@ const AdminSurveyPage = () => {
                                             <SchoolOutlinedIcon
                                                 sx={{
                                                     color:
-                                                        "#075d7e",
+                                                        dashboardAccent,
                                                     fontSize: 21,
                                                 }}
                                             />
@@ -604,7 +599,7 @@ const AdminSurveyPage = () => {
                                             p: 2,
                                             borderRadius: 3,
                                             background:
-                                                "#f7fafb",
+                                                dashboardBackground,
                                         }}
                                     >
 
@@ -620,7 +615,7 @@ const AdminSurveyPage = () => {
                                             <MessageOutlinedIcon
                                                 sx={{
                                                     color:
-                                                        "#075d7e",
+                                                        dashboardAccent,
                                                     fontSize: 21,
                                                     mt: 0.2,
                                                 }}

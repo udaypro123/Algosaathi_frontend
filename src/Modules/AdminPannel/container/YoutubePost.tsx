@@ -685,8 +685,9 @@ const YoutubePost = () => {
                         display: "flex",
                         borderRadius: 4,
                         margin: "0 auto",
-                        background: "linear-gradient(90deg, rgb(7, 7, 131) 0%, rgba(25, 25, 158, 1) 60%, rgb(14, 14, 153) 100%)",
-                        color: "#fff",
+                        background: "var(--theme-card-gradient)",
+                        color: "var(--global-text)",
+                        border: "1px solid rgba(255,255,255,0.88)",
                     }}
                 >
 
@@ -854,7 +855,7 @@ const YoutubePost = () => {
                                         handleAddPost
                                     }
                                     sx={{
-                                        background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
+                                        background: "var(--theme-gradient)",
                                         borderRadius: 2,
                                         px: 2.5,
                                     }}
@@ -980,7 +981,7 @@ const YoutubePost = () => {
 
                         {
                             posts.length > 0 && <div>
-                                <FormControl sx={{ m: 1, width: 300 }}>
+                                <FormControl sx={{ m: { xs: 0, sm: 1 }, width: { xs: "100%", sm: 300 } }}>
                                     <InputLabel id="playlist-select-label">Playlist</InputLabel>
                                     <Select
                                         labelId="demo-multiple-name-label"
@@ -1054,6 +1055,7 @@ const YoutubePost = () => {
                                                         borderRadius: 3,
                                                         overflow: "hidden",
                                                         display: "flex",
+                                                        flexDirection: { xs: "column", md: "row" },
                                                         border: "1px solid rgba(0,0,0,0.08)",
                                                         transition: "all 0.25s ease",
 
@@ -1074,9 +1076,12 @@ const YoutubePost = () => {
 
                                                     <Box
                                                         sx={{
-                                                            height: 190,
+                                                            width: { xs: "100%", md: 240 },
+                                                            height: { xs: "auto", md: 190 },
+                                                            aspectRatio: { xs: "16 / 9", md: "auto" },
+                                                            flexShrink: 0,
                                                             position: "relative",
-                                                            background: "linear-gradient(90deg, rgb(3, 3, 128) 0%, rgba(25, 25, 158, 1) 60%, rgb(14, 14, 153) 100%)",
+                                                            background: "var(--theme-gradient)",
                                                             display: "flex",
                                                             alignItems: "center",
                                                             justifyContent: "center",
@@ -1167,6 +1172,8 @@ const YoutubePost = () => {
                                                     <Box
                                                         sx={{
                                                             p: 2.5,
+                                                            flex: 1,
+                                                            minWidth: 0,
                                                         }}
                                                     >
 
@@ -1234,6 +1241,7 @@ const YoutubePost = () => {
                                                                 rel="noopener noreferrer"
                                                                 sx={{
                                                                     flex: 1,
+                                                                    minHeight: 44,
                                                                     backgroundColor:
                                                                         "#ff0000",
 

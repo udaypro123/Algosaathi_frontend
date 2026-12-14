@@ -32,37 +32,42 @@ const PublicHeader = () => {
     };
 
     const navLinkStyles = (isActive: boolean) => ({
-        fontSize:{
-            md:14,
-            xs:14,
-            lg:16
+        fontSize: {
+            xs: isActive ? 13 : 12,
+            md: isActive ? 13 : 12,
+            lg: isActive ? 15 : 14,
         },
-        color: "#fefefe",
+        color: isActive ? "#ffffff" : "#172033",
+        background: isActive ? "var(--theme-gradient)" : "transparent",
         cursor: "pointer",
-        fontStyle: "italic",
-        fontWeight: isActive ? 600 : 400,
+        fontWeight: 400,
         textDecoration: "none",
-        paddingBottom: isActive ? "2px" : 0,
-        borderBottom: isActive ? "3px solid #fd5000" : "3px solid transparent",
-        transition: "all 0.2s ease",
+        whiteSpace: "nowrap",
+        borderRadius: "999px",
+        px: 0.75,
+        py: 0.5,
+        boxShadow: isActive ? "0 4px 12px rgba(37,99,235,0.18)" : "none",
+        transition: "color 180ms ease, background 180ms ease, box-shadow 180ms ease, transform 180ms ease",
         "&:hover": {
-            color: "#edf0f7",
-            borderBottom: "3px solid #fd5000",
+            color: isActive ? "#ffffff" : "var(--theme-accent)",
+            background: "var(--theme-card-gradient)",
+            boxShadow: "0 4px 12px rgba(63,83,117,0.1)",
+            transform: "translateY(-2px)",
         },
     });
 
     const drawer = (
-        <Box sx={{ p: 2, background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)", minHeight: "100%" }}>
+        <Box sx={{ p: 2, background: "#ffffff", color: "#172033", minHeight: "100%" }}>
             <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 3 }}>
-                <Typography variant="h6" sx={{ fontWeight: 900, color: "#fff", letterSpacing: 1 }}>
-                    AlgoSaathi
-                </Typography>
-                <IconButton onClick={handleDrawerToggle} sx={{ color: "#fff" }}>
+                <Box component={Link} to="/algosaathi" aria-label="AlgoSaathi home" sx={{ display: "flex" }}>
+                    <Box component="img" src="/logo.png" alt="AlgoSaathi" className="app-brand-logo" sx={{ width: 48, height: 48 }} />
+                </Box>
+                <IconButton onClick={handleDrawerToggle} sx={{ color: "#172033" }}>
                     <CloseIcon />
                 </IconButton>
             </Box>
-            <Divider sx={{ borderColor: "rgba(255,255,255,0.2)", mb: 2 }} />
-            <List sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+            <Divider sx={{ borderColor: "rgba(15,23,42,0.12)", mb: 2 }} />
+            <List sx={{ display: "flex", flexDirection: "column", gap: 0.25 }}>
                 {navItems.map((item) => {
                     const isActive = location.pathname === item.to;
                     return (
@@ -73,31 +78,45 @@ const PublicHeader = () => {
                                 onClick={handleDrawerToggle}
                                 sx={{
                                     borderRadius: 2,
+                                    px: 1,
+                                    py: 0.5,
+                                    transition: "transform 180ms ease, background 180ms ease, box-shadow 180ms ease",
+                                    "&.Mui-selected": {
+                                        color: "#ffffff",
+                                        background: "var(--theme-gradient)",
+                                        boxShadow: "5px 6px 14px var(--theme-shadow)",
+                                    },
+                                    "&.Mui-selected:hover": {
+                                        background: "var(--theme-gradient)",
+                                    },
                                     "&:hover": {
-                                        backgroundColor: "rgba(255,255,255,0.1)",
+                                        background: "var(--theme-card-gradient)",
+                                        transform: "translateX(3px)",
                                     },
                                 }}
+                                selected={isActive}
                             >
                                 <ListItemText
                                     primary={item.label}
                                     sx={{
-                                        color: "#fff",
                                         "& .MuiTypography-root": {
-                                            fontWeight: isActive ? 700 : 500,
-                                            fontStyle: "italic",
-                                            fontSize: 16,
+                                            fontWeight: 400,
+                                            fontSize: isActive ? 15 : 14,
+                                            color: "inherit",
+                                            px: 0.5,
+                                            py: 0.25,
                                         },
                                     }}
                                 />
                                 {isActive && (
-                                    <Box sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: "#ea580c", mr: 1 }} />
+                                    <Box sx={{ width: 8, height: 8, borderRadius: "50%", background: "var(--theme-gradient)", mr: 1 }} />
                                 )}
                             </ListItemButton>
                         </ListItem>
                     );
                 })}
             </List>
-            <Divider sx={{ borderColor: "rgba(255,255,255,0.2)", my: 2 }} />
+            <Divider sx={{ borderColor: "rgba(15,23,42,0.12)", my: 2 }} />
             <Button
                 component={Link}
                 to="/signup"
@@ -105,9 +124,7 @@ const PublicHeader = () => {
                 fullWidth
                 onClick={handleDrawerToggle}
                 sx={{
-                    bgcolor: "#ea580c",
                     fontWeight: 700,
-                    fontStyle: "italic",
                     borderRadius: 2,
                     textTransform: "none",
                     fontSize:{
@@ -116,9 +133,6 @@ const PublicHeader = () => {
                         lg:22
                     },
                     py: 1.2,
-                    "&:hover": {
-                        bgcolor: "#c2410c",
-                    },
                 }}
             >
                 Sign Up
@@ -135,11 +149,13 @@ const PublicHeader = () => {
                 left: 0,
                 right: 0,
                 zIndex: 1200,
-                py: 2,
+                py: 1,
                 px: { xs: 3, md: 6 },
                 backdropFilter: "blur(18px)",
-                background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
-                borderBottom: "1px solid rgba(148, 163, 184, 0.18)",
+                background: "rgba(242,246,251,0.88)",
+                color: "#172033",
+                borderBottom: "1px solid rgba(148, 163, 184, 0.24)",
+                boxShadow: "0 4px 14px rgba(63,83,117,.08)",
             }}
         >
             <Box
@@ -152,67 +168,26 @@ const PublicHeader = () => {
                     gap: 2,
                 }}
             >
-                <Typography
+                <Box
                     component={Link}
                     to="/algosaathi"
-                    variant="h5"
                     sx={{
-                        fontWeight: 900,
-                        letterSpacing: 1,
                         display: "flex",
-                        overflow: "hidden",
+                        alignItems: "center",
                         textDecoration: "none",
-                        fontSize: { xs: 22, md: 28 },
                         color: "inherit",
                         whiteSpace: "nowrap",
                     }}
+                    aria-label="AlgoSaathi home"
                 >
-                    {"AlgoSaathi".split("").map((char, index) => {
-                        const isAlgo = index < 4;
-
-                        return (
-                            <Box
-                                component="span"
-                                key={index}
-                                sx={{
-                                    display: "inline-block",
-                                    color: isAlgo ? "#ffffff" : "#ea580c",
-                                    opacity: 0,
-                                    fontStyle: "italic",
-                                    transform: "translateY(18px)",
-                                    animation: "letterAppear 3s ease-in-out infinite",
-                                    animationDelay: `${index * 0.15}s`,
-                                    "@keyframes letterAppear": {
-                                        "0%": {
-                                            opacity: 0,
-                                            transform: "translateY(18px)",
-                                        },
-                                        "15%": {
-                                            opacity: 1,
-                                            transform: "translateY(0)",
-                                        },
-                                        "70%": {
-                                            opacity: 1,
-                                            transform: "translateY(0)",
-                                        },
-                                        "100%": {
-                                            opacity: 0,
-                                            transform: "translateY(-18px)",
-                                        },
-                                    },
-                                }}
-                            >
-                                {char}
-                            </Box>
-                        );
-                    })}
-                </Typography>
+                    <Box component="img" src="/logo.png" alt="AlgoSaathi" className="app-brand-logo" sx={{ width: { xs: 48, md: 56 }, height: { xs: 48, md: 56 } }} />
+                </Box>
 
                 <Box
                     sx={{
                         display: { xs: "none", md: "flex" },
                         alignItems: "center",
-                        gap: 4,
+                        gap: 0.75,
                     }}
                 >
                     {navItems?.map((item) => {
@@ -235,20 +210,11 @@ const PublicHeader = () => {
                         to="/signup"
                         variant="outlined"
                         sx={{
-                            border: "1px solid #ea580c",
-                            outline: "none",
                             px: 3,
                             py: 1,
                             fontWeight: 700,
-                            fontStyle: "italic",
-                            color: "#ffffff",
                             borderRadius: 2,
                             textTransform: "none",
-                            "&:hover": {
-                                border: "1px solid #ea580c",
-                                backgroundColor: "#e65100d6",
-                                color: "white",
-                            },
                         }}
                     >
                         Sign Up
@@ -259,8 +225,8 @@ const PublicHeader = () => {
                     onClick={handleDrawerToggle}
                     sx={{
                         display: { xs: "flex", md: "none" },
-                        color: "#fff",
-                        border: "1px solid rgba(255,255,255,0.3)",
+                        color: "#172033",
+                        border: "1px solid rgba(15,23,42,0.16)",
                         borderRadius: 2,
                     }}
                     aria-label="Open navigation menu"
@@ -279,7 +245,7 @@ const PublicHeader = () => {
                     "& .MuiDrawer-paper": {
                         boxSizing: "border-box",
                         width: 280,
-                        background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
+                        background: "#ffffff",
                     },
                 }}
             >

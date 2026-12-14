@@ -2,7 +2,6 @@ import {
     Alert,
     Box,
     Button,
-    CircularProgress,
     MenuItem,
     Snackbar,
     TextField,
@@ -170,9 +169,8 @@ const SendQuery = () => {
         <Box
             sx={{
                 minHeight: "100vh",
-                background:
-                    "radial-gradient(ellipse at 18% 18%, rgba(37, 99, 235, 0.28), transparent 35%), radial-gradient(ellipse at 84% 78%, rgba(124, 58, 237, 0.24), transparent 34%), linear-gradient(135deg, #080d20 0%, #111a38 52%, #0b1024 100%)",
-                color: "#f8fafc",
+                background: "var(--global-canvas)",
+                color: "var(--global-text)",
                 position: "relative",
                 overflow: "hidden",
                 display: "flex",
@@ -194,7 +192,7 @@ const SendQuery = () => {
                     height: 520,
                     borderRadius: "50%",
                     background:
-                        "radial-gradient(circle, rgba(56,189,248,0.12), transparent 68%)",
+                        "radial-gradient(circle, rgba(56,189,248,0.1), transparent 68%)",
                     top: -220,
                     right: -160,
                     pointerEvents: "none",
@@ -206,7 +204,7 @@ const SendQuery = () => {
                     height: 460,
                     borderRadius: "50%",
                     background:
-                        "radial-gradient(circle, rgba(168,85,247,0.14), transparent 70%)",
+                        "radial-gradient(circle, rgba(37,99,235,0.08), transparent 70%)",
                     bottom: -240,
                     left: -180,
                     pointerEvents: "none",
@@ -251,10 +249,10 @@ const SendQuery = () => {
                         top: bubble.top,
                         borderRadius: "50%",
                         background:
-                            "radial-gradient(circle at 30% 25%, rgba(125,211,252,0.75), rgba(59,130,246,0.22) 42%, rgba(124,58,237,0.08) 72%)",
-                        border: "1px solid rgba(191,219,254,0.28)",
-                        boxShadow: "inset -8px -10px 24px rgba(8,13,32,0.32), 0 12px 40px rgba(59,130,246,0.12)",
-                        opacity: 0.18,
+                            "radial-gradient(circle at 30% 25%, rgba(125,211,252,0.18), rgba(59,130,246,0.08) 42%, rgba(255,255,255,0.04) 72%)",
+                        border: "1px solid rgba(191,219,254,0.42)",
+                        boxShadow: "0 4px 12px rgba(63,83,117,0.05)",
+                        opacity: 0.12,
                         pointerEvents: "none",
                         zIndex: 0,
                         animation: `
@@ -293,10 +291,10 @@ const SendQuery = () => {
                         width: "100%",
                         display: "grid",
                         gridTemplateColumns: { xs: "1fr", md: "0.82fr 1.18fr" },
-                        background: "rgba(255,255,255,0.96)",
-                        border: "1px solid rgba(191,219,254,0.34)",
+                        background: "rgba(245,248,252,0.82)",
+                        border: "1px solid rgba(255,255,255,0.9)",
                         borderRadius: { xs: "24px", md: "32px" },
-                        boxShadow: "0 34px 90px rgba(0,0,0,0.42), 0 10px 30px rgba(59,130,246,0.12), inset 0 1px 0 rgba(255,255,255,0.85)",
+                        boxShadow: "0 14px 36px rgba(63,83,117,0.12)",
                         position: "relative",
                         overflow: "hidden",
                     }}
@@ -314,8 +312,8 @@ const SendQuery = () => {
                                 display: "flex",
                                 flexDirection: "column",
                                 justifyContent: "space-between",
-                                color: "#fff",
-                                background: "linear-gradient(145deg, #172554 0%, #1d4ed8 48%, #6d28d9 100%)",
+                                color: "var(--global-text)",
+                                background: "var(--theme-card-gradient)",
                                 position: "relative",
                                 overflow: "hidden",
                                 "&::before": {
@@ -326,8 +324,8 @@ const SendQuery = () => {
                                     right: -115,
                                     top: -95,
                                     borderRadius: "50%",
-                                    border: "1px solid rgba(255,255,255,0.18)",
-                                    boxShadow: "0 0 0 24px rgba(255,255,255,0.035), 0 0 0 52px rgba(255,255,255,0.025)",
+                                    border: "1px solid rgba(37,99,235,0.1)",
+                                    boxShadow: "0 0 0 24px rgba(37,99,235,0.025), 0 0 0 52px rgba(37,99,235,0.02)",
                                 },
                             }}
                         >
@@ -340,10 +338,10 @@ const SendQuery = () => {
                                         placeItems: "center",
                                         mb: 3.5,
                                         borderRadius: "19px",
-                                        color: "#bfdbfe",
-                                        background: "linear-gradient(145deg, rgba(255,255,255,0.24), rgba(255,255,255,0.07))",
-                                        border: "1px solid rgba(255,255,255,0.28)",
-                                        boxShadow: "8px 10px 22px rgba(8,13,32,0.28), inset 2px 2px 5px rgba(255,255,255,0.24)",
+                                        color: "#ffffff",
+                                        background: "var(--theme-gradient)",
+                                        border: "1px solid rgba(255,255,255,0.7)",
+                                        boxShadow: "0 6px 16px rgba(37,99,235,0.18)",
                                         transform: "rotate(-7deg)",
                                     }}
                                 >
@@ -356,18 +354,18 @@ const SendQuery = () => {
                                         fontWeight: 900,
                                         lineHeight: 1.08,
                                         letterSpacing: "-1.8px",
-                                        textShadow: "0 4px 18px rgba(8,13,32,0.28)",
+                                        color: "var(--global-text)",
                                     }}
                                 >
                                     Let&apos;s build
-                                    <Box component="span" sx={{ display: "block", color: "#bfdbfe" }}>
+                                    <Box component="span" sx={{ display: "block", color: "var(--theme-accent)" }}>
                                         something
                                     </Box>
                                     great.
                                 </Typography>
                                 <Typography
                                     sx={{
-                                        color: "rgba(239,246,255,0.82)",
+                                        color: "var(--global-muted)",
                                         mt: 2.5,
                                         maxWidth: 360,
                                         fontSize: { xs: 14, md: 15 },
@@ -383,9 +381,9 @@ const SendQuery = () => {
                                     mt: 5,
                                     p: 2.5,
                                     borderRadius: 3,
-                                    background: "linear-gradient(145deg, rgba(255,255,255,0.17), rgba(255,255,255,0.06))",
-                                    border: "1px solid rgba(255,255,255,0.2)",
-                                    boxShadow: "0 14px 28px rgba(8,13,32,0.18), inset 1px 1px 0 rgba(255,255,255,0.16)",
+                                    background: "rgba(255,255,255,0.56)",
+                                    border: "1px solid rgba(255,255,255,0.9)",
+                                    boxShadow: "0 5px 14px rgba(63,83,117,0.07)",
                                     transform: { md: "perspective(700px) rotateY(5deg)" },
                                     position: "relative",
                                     zIndex: 1,
@@ -394,7 +392,7 @@ const SendQuery = () => {
                                 <Typography sx={{ fontWeight: 750, mb: 0.5 }}>
                                     A real person, ready to help
                                 </Typography>
-                                <Typography sx={{ color: "rgba(239,246,255,0.76)", fontSize: 13, lineHeight: 1.65 }}>
+                                <Typography sx={{ color: "var(--global-muted)", fontSize: 13, lineHeight: 1.65 }}>
                                     Complete the form and we&apos;ll follow up about your request.
                                 </Typography>
                             </Box>
@@ -701,18 +699,7 @@ const SendQuery = () => {
                                 disabled={loading}
                                 variant="contained"
                                 fullWidth
-                                endIcon={
-                                    loading ? (
-                                        <CircularProgress
-                                            size={20}
-                                            sx={{
-                                                color: "#fff",
-                                            }}
-                                        />
-                                    ) : (
-                                        <ArrowForward />
-                                    )
-                                }
+                                endIcon={<ArrowForward />}
                                 sx={{
                                     mt: 1,
 

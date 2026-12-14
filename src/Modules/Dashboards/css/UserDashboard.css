@@ -499,6 +499,7 @@
 
 .notification-item {
     display: flex;
+    width: 100%;
     gap: 12px;
     padding: 16px 12px;
     border-radius: 14px;
@@ -506,6 +507,10 @@
     transition: background 0.2s ease;
     border: 1px solid #f7f6ff;
     margin-top: 8px;
+    color: inherit;
+    text-align: left;
+    font: inherit;
+    background: transparent;
 }
 
 .notification-item:hover {
@@ -1031,4 +1036,122 @@
     .community-stat-number {
         font-size: 32px !important;
     }
+}
+
+.community-banner {
+    background: var(--theme-card-gradient) !important;
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow: 0 8px 24px rgba(63, 83, 117, 0.09) !important;
+    color: var(--global-text);
+}
+
+.banner-chip {
+    color: var(--theme-accent) !important;
+    background: rgba(255, 255, 255, 0.62) !important;
+    border-color: rgba(37, 99, 235, 0.16) !important;
+}
+
+.banner-chip .MuiChip-icon,
+.banner-title span {
+    color: var(--theme-accent) !important;
+}
+
+.banner-description,
+.community-stat-label,
+.community-stat-text,
+.community-growth {
+    color: var(--global-muted) !important;
+}
+
+.community-stat {
+    background: rgba(255, 255, 255, 0.56);
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 14px rgba(63, 83, 117, 0.06);
+}
+
+.community-stat-icon {
+    background: var(--theme-gradient);
+}
+
+.community-stat-number {
+    color: var(--global-text);
+}
+
+.community-progress {
+    background: rgba(37, 99, 235, 0.12);
+}
+
+.community-progress-fill {
+    background: var(--theme-gradient);
+}
+
+.primary-banner-btn {
+    background: var(--theme-gradient) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+}
+
+.primary-banner-btn:hover {
+    background: var(--theme-gradient) !important;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+}
+
+.secondary-banner-btn {
+    color: var(--theme-accent) !important;
+    border-color: rgba(37, 99, 235, 0.22) !important;
+}
+
+.secondary-banner-btn:hover {
+    background: rgba(37, 99, 235, 0.06) !important;
+}
+
+.info-card {
+    background: var(--theme-card-gradient) !important;
+    border-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.info-card-icon,
+.notification-header-icon,
+.notification-icon {
+    color: var(--theme-accent) !important;
+    background: rgba(37, 99, 235, 0.08) !important;
+}
+
+.notification-dot {
+    background: var(--theme-accent);
+}
+
+.notification-view-btn {
+    color: var(--theme-accent) !important;
+    background: rgba(37, 99, 235, 0.08) !important;
+}
+
+.notification-item:hover,
+.notification-item.unread {
+    background: rgba(37, 99, 235, 0.05);
+}
+
+.banner-title {
+    font-size: clamp(1.5rem, 3vw, 2rem) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.5px !important;
+}
+
+.quick-card,
+.quick-card.complaint,
+.quick-card.announcement,
+.quick-card.resource,
+.quick-card.community {
+    background: var(--global-surface) !important;
+    box-shadow: 0 4px 14px rgba(63, 83, 117, 0.07);
+}
+
+.quick-icon,
+.quick-card.complaint .quick-icon,
+.quick-card.announcement .quick-icon,
+.quick-card.resource .quick-icon,
+.quick-card.community .quick-icon {
+    color: var(--theme-accent);
+    background: rgba(37, 99, 235, 0.08);
+    box-shadow: none;
 }

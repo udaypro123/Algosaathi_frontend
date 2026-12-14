@@ -293,9 +293,10 @@ const StudentDashboard = () => {
                         md: 4,
                     },
                     borderRadius: 5,
-                    color: "#fff",
-                    background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
-                    boxShadow: "0 25px 55px rgba(23,37,84,0.18)",
+                    color: "var(--global-text)",
+                    background: "var(--theme-card-gradient)",
+                    border: "1px solid rgba(255,255,255,0.88)",
+                    boxShadow: "0 8px 24px rgba(63,83,117,0.09)",
                 }}
             >
 
@@ -338,7 +339,7 @@ const StudentDashboard = () => {
                                         "block",
 
                                     color:
-                                        "#d5d1f3",
+                                        "var(--theme-accent)",
 
                                     mt: 0.5,
                                     fontSize: {
@@ -360,7 +361,7 @@ const StudentDashboard = () => {
                                 maxWidth: 700,
 
                                 color:
-                                    "rgba(255,255,255,0.82)",
+                                    "var(--global-muted)",
 
                                 lineHeight: 1.8,
                             }}
@@ -397,7 +398,7 @@ const StudentDashboard = () => {
                                             "#fff",
 
                                         background:
-                                            "rgba(255,255,255,0.1)",
+                                            "rgba(255,255,255,0.58)",
 
                                         fontWeight: 600,
                                     }}
@@ -426,13 +427,13 @@ const StudentDashboard = () => {
                                 borderRadius: 4,
 
                                 background:
-                                    "rgba(255,255,255,0.1)",
+                                    "rgba(255,255,255,0.62)",
 
                                 backdropFilter:
                                     "blur(15px)",
 
                                 border:
-                                    "1px solid rgba(255,255,255,0.15)",
+                                    "1px solid rgba(255,255,255,0.9)",
 
                                 animation:
                                     "floatingCard 4s ease-in-out infinite",
@@ -461,7 +462,7 @@ const StudentDashboard = () => {
                                 sx={{
                                     fontSize: 45,
                                     color:
-                                        "#fdfdff",
+                                        "var(--theme-accent)",
                                 }}
                             />
 
@@ -471,7 +472,7 @@ const StudentDashboard = () => {
                                     mt: 1,
 
                                     color:
-                                        "rgba(255,255,255,0.7)",
+                                        "var(--global-muted)",
                                 }}
                             >
                                 AlgoSaathi Community
@@ -480,7 +481,7 @@ const StudentDashboard = () => {
                             <Typography
                                 sx={{
                                     fontSize: "2.3rem",
-                                    color: "white",
+                                    color: "var(--theme-accent)",
                                     fontWeight: 900,
                                 }}
                             >
@@ -492,7 +493,7 @@ const StudentDashboard = () => {
                             <Typography
                                 sx={{
                                     color:
-                                        "rgba(255,255,255,0.75)",
+                                        "var(--global-muted)",
 
                                     lineHeight: 1.6,
                                 }}
@@ -601,7 +602,7 @@ const StudentDashboard = () => {
 
                                 <Avatar
                                     sx={{
-                                        background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
+                                        background: "var(--theme-gradient)",
                                     }}
                                 >
                                     {
@@ -736,7 +737,7 @@ const StudentDashboard = () => {
 
                                 <Avatar
                                     sx={{
-                                        background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
+                                        background: "var(--theme-gradient)",
 
                                         mb: 2,
                                     }}
@@ -869,7 +870,7 @@ const StudentDashboard = () => {
                                             width: 58,
                                             height: 58,
 
-                                            background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
+                                            background: "var(--theme-gradient)",
                                         }}
                                     >
                                         {
@@ -970,7 +971,7 @@ const StudentDashboard = () => {
                                                 height:
                                                     "100%",
 
-                                                background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
+                                                background: "var(--theme-gradient)",
 
                                                 borderRadius:
                                                     10,

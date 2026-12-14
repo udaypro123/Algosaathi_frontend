@@ -115,7 +115,7 @@ const Home = () => {
             sx={{
                 minHeight: "100vh",
 
-                background: "var(--global-bg)",
+                background: "var(--global-canvas)",
 
                 color: "var(--global-text)",
 
@@ -246,7 +246,7 @@ const Home = () => {
                             <Box
                                 component="span"
                                 sx={{
-                                    color: "#ea580c",
+                                    color: "var(--theme-accent)",
                                     px: 1,
                                 }}
                             >
@@ -258,7 +258,7 @@ const Home = () => {
                             <Box
                                 component="span"
                                 sx={{
-                                    color: "#ea580c",
+                                    color: "var(--theme-accent)",
                                 }}
                             >
                                 Anything,
@@ -267,7 +267,7 @@ const Home = () => {
                             <Box
                                 component="span"
                                 sx={{
-                                    color: "#ea580c",
+                                    color: "var(--theme-accent)",
                                 }}
                             >
                                 You
@@ -276,7 +276,7 @@ const Home = () => {
                             <Box
                                 component="span"
                                 sx={{
-                                    color: "#000000",
+                                    color: "var(--global-text)",
                                 }}
                             >
                                 And
@@ -285,7 +285,7 @@ const Home = () => {
                             <Box
                                 component="span"
                                 sx={{
-                                    color: "#ea580c",
+                                    color: "var(--theme-accent)",
                                 }}
                             >
                                 Me
@@ -406,7 +406,7 @@ const Home = () => {
                                                     "50%",
 
                                                 bgcolor:
-                                                    "#ea580c",
+                                                    "var(--theme-accent)",
 
                                                 mt: 0.75,
                                             }}
@@ -451,7 +451,7 @@ const Home = () => {
                     >
 
                         <Button
-                            variant="outlined"
+                            variant="contained"
 
                             onClick={
                                 navigateSendQuerypage
@@ -464,11 +464,6 @@ const Home = () => {
                             }
 
                             sx={{
-                                border:
-                                    "1.5px solid #ea580c",
-
-                                outline: "none",
-
                                 px: 3,
 
                                 py: 1.2,
@@ -478,8 +473,6 @@ const Home = () => {
 
                                 fontWeight: 700,
 
-                                color: "white",
-
                                 borderRadius: "50px",
 
                                 textTransform:
@@ -487,23 +480,15 @@ const Home = () => {
 
                                 fontSize: "15px",
 
-                                backgroundColor:
-                                    "#ea580c",
+                                background:
+                                    "var(--theme-gradient)",
 
                                 transition:
                                     "all 0.3s [0.25, 0.1, 0.25, 1]",
 
                                 "&:hover": {
-                                    border:
-                                        "1.5px solid #ea580c",
-
-                                    backgroundColor:
-                                        "#ea580c",
-
-                                    color: "white",
-
                                     boxShadow:
-                                        "0 10px 25px rgba(234, 88, 12, 0.30)",
+                                        "0 12px 28px var(--theme-shadow)",
                                 },
                             }}
                         >
@@ -609,7 +594,7 @@ const Home = () => {
                                     component="span"
                                     sx={{
                                         color:
-                                            "#ea580c",
+                                            "var(--theme-accent)",
                                     }}
                                 >
                                     Software Solutions
@@ -621,7 +606,7 @@ const Home = () => {
                                     component="span"
                                     sx={{
                                         color:
-                                            "#ea580c",
+                                            "var(--theme-accent)",
                                     }}
                                 >
                                     business/career

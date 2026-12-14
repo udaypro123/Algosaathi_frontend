@@ -647,7 +647,9 @@ const News = () => {
 
       <Box
         sx={{
+          width: "100%",
           minHeight: "100vh",
+          overflowX: "clip",
           background:
             "var(--global-bg)",
           pt: { xs: 12, md: 14 },
@@ -822,6 +824,7 @@ const News = () => {
 
       <Box
         sx={{
+          width: "100%",
           maxWidth: 1200,
           mx: "auto",
           px: {

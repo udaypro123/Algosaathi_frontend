@@ -8,8 +8,10 @@ import React, {
   useCallback,
   useContext,
   useMemo,
+  useRef,
   useState,
 } from "react";
+import { API_ERROR_EVENT } from "./apiRequestTracker";
 
 interface GlobalToastState {
   message: string;
@@ -36,6 +38,7 @@ export const GlobalToastProvider: React.FC<{
     duration: 5000,
   });
   const [open, setOpen] = useState(false);
+  const lastToastRef = useRef<{ message: string; timestamp: number } | null>(null);
 
   const showToast = useCallback(
     (
@@ -43,11 +46,30 @@ export const GlobalToastProvider: React.FC<{
       severity: AlertColor = "info",
       duration = 5000
     ) => {
+      const now = Date.now();
+      if (
+        lastToastRef.current?.message === message &&
+        now - lastToastRef.current.timestamp < 1000
+      ) {
+        return;
+      }
+
+      lastToastRef.current = { message, timestamp: now };
       setToast({ message, severity, duration });
       setOpen(true);
     },
     []
   );
+
+  React.useEffect(() => {
+    const handleApiError = (event: Event) => {
+      const message = (event as CustomEvent<string>).detail;
+      if (message) showToast(message, "error");
+    };
+
+    window.addEventListener(API_ERROR_EVENT, handleApiError);
+    return () => window.removeEventListener(API_ERROR_EVENT, handleApiError);
+  }, [showToast]);
 
   const handleClose = useCallback(
     (_event?: React.SyntheticEvent | Event, reason?: string) => {

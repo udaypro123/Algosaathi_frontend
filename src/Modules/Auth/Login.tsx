@@ -54,7 +54,7 @@ const inputStyles = {
         borderRadius: "13px",
 
         backgroundColor:
-            "#f8fafc",
+        "#ffffff",
 
         transition:
             "all 0.25s ease",
@@ -125,7 +125,7 @@ const inputStyles = {
 
     "& .MuiOutlinedInput-input::placeholder": {
         color:
-            "#94a3b8",
+        "#64748b",
 
         opacity:
             1,
@@ -369,6 +369,7 @@ const Login = () => {
     return (
 
         <Box
+            className="auth-page auth-page--login"
             sx={{
 
                 minHeight: {
@@ -384,8 +385,7 @@ const Login = () => {
                 width:
                     "100%",
 
-                display:
-                    "flex",
+                display: "flex",
 
                 alignItems:
                     "center",
@@ -445,8 +445,8 @@ const Login = () => {
                     borderRadius:
                         "50%",
 
-                    background:
-                        "radial-gradient(circle,rgba(37,99,235,0.10),transparent 70%)",
+                    // background:
+                        // "radial-gradient(circle,rgba(37,99,235,0.10),transparent 70%)",
 
                     top: {
                         xs: -140,
@@ -488,8 +488,8 @@ const Login = () => {
                     borderRadius:
                         "50%",
 
-                    background:
-                        "radial-gradient(circle,rgba(2,132,199,0.08),transparent 70%)",
+                    // background:
+                    //     "radial-gradient(circle,rgba(2,132,199,0.08),transparent 70%)",
 
                     bottom:
                         -180,
@@ -531,12 +531,13 @@ const Login = () => {
                 ================================================= */}
 
                 <Box
+                    className="auth-card"
                     sx={{
                         width: "100%",
                         minWidth: 0,
                         boxSizing: "border-box",
-                        fontFamily: "Inter, 'Segoe UI', system-ui, sans-serif",
-                        background: "linear-gradient(155deg, #ffffff 0%, #f9fbff 62%, #f2f7ff 100%)",
+                        fontFamily: "Verdana, Geneva, sans-serif",
+                        background: "rgba(250, 252, 255, 0.96)",
                         borderRadius: {
                             xs: "22px",
                             md: "26px",
@@ -546,12 +547,13 @@ const Login = () => {
                             sm: 3.5,
                             md: 3.5,
                         },
-                        boxShadow: "0 20px 48px rgba(2,6,23,0.16), inset 0 1px 0 rgba(255,255,255,0.95)",
+                        boxShadow: "0 24px 64px rgba(2,6,23,0.42), inset 0 1px 0 rgba(255,255,255,0.98)",
                         position: "relative",
                         overflow: "hidden",
-                        border: "none",
+                        border: "1px solid rgba(255,255,255,0.9)",
+                        backdropFilter: "blur(16px)",
                         "& .MuiTypography-root, & .MuiInputBase-root, & .MuiInputLabel-root, & .MuiButton-root": {
-                            fontFamily: "Inter, 'Segoe UI', system-ui, sans-serif",
+                            fontFamily: "Verdana, Geneva, sans-serif",
                         },
 
                         "&::after": {
@@ -577,7 +579,8 @@ const Login = () => {
                             px: { xs: 2.5, sm: 3.5, md: 3.5 },
                             pt: { xs: 2.5, sm: 3.5, md: 3.5 },
                             pb: 2.5,
-                            background: "linear-gradient(135deg, #eff6ff 0%, #f8fbff 65%, #e0f2fe 100%)",
+                            background: "rgba(239, 246, 255, 0.96)",
+                            backdropFilter: "blur(12px)",
                             borderBottom: "none",
                             borderRadius: { xs: "21px 21px 16px 16px", md: "25px 25px 18px 18px" },
                         }}
@@ -614,7 +617,7 @@ const Login = () => {
 
                             <Box
                                 sx={{
-
+                                    display: { xs: "none", md: "flex" },
                                     width:
                                         42,
 
@@ -623,9 +626,6 @@ const Login = () => {
 
                                     borderRadius:
                                         "12px",
-
-                                    display:
-                                        "flex",
 
                                     alignItems:
                                         "center",
@@ -657,7 +657,7 @@ const Login = () => {
                             <Typography
                                 sx={{
 
-                                    fontSize: 25,
+                                    fontSize: { xs: 22, md: 25 },
 
                                     fontWeight: 700,
 
@@ -725,8 +725,8 @@ const Login = () => {
                                 textAlign: "center",
 
                                 fontSize: {
-                                    xs: 32,
-                                    sm: 36,
+                                    xs: 26,
+                                    sm: 32,
                                 },
 
                                 fontWeight: 700,
@@ -773,7 +773,7 @@ const Login = () => {
                                 color:
                                     "#64748b",
 
-                                fontSize: 16,
+                                fontSize: { xs: 14, sm: 16 },
                                 fontWeight: 400,
 
                                 mt:
@@ -847,8 +847,6 @@ const Login = () => {
                             >
 
                                 <TextField
-                                    label="Email address"
-
                                     name="email"
 
                                     type="email"
@@ -874,11 +872,9 @@ const Login = () => {
                                     }
 
                                     slotProps={{
-                                        inputLabel: {
-                                            shrink:
-                                                true,
+                                        htmlInput: {
+                                            "aria-label": "Email address",
                                         },
-
                                         input: {
 
                                             startAdornment:
@@ -912,8 +908,6 @@ const Login = () => {
                             >
 
                                 <TextField
-                                    label="Password"
-
                                     name="password"
 
                                     type={
@@ -943,11 +937,9 @@ const Login = () => {
                                     }
 
                                     slotProps={{
-                                        inputLabel: {
-                                            shrink:
-                                                true,
+                                        htmlInput: {
+                                            "aria-label": "Password",
                                         },
-
                                         input: {
 
                                             startAdornment:
@@ -1028,7 +1020,7 @@ const Login = () => {
                                         "flex-end",
 
                                     mt:
-                                        "-2px !important",
+                                        "8px !important",
                                 }}
                             >
 
@@ -1116,6 +1108,7 @@ const Login = () => {
                             >
 
                                 <Button
+                                    className="auth-primary-action"
                                     type="submit"
 
                                     fullWidth
@@ -1218,12 +1211,13 @@ const Login = () => {
                     ================================================= */}
 
                     <Typography
+                        className="auth-card__switch"
                         sx={{
 
                             textAlign:
                                 "center",
 
-                            fontSize: 15.5,
+                            fontSize: { xs: 14, sm: 15.5 },
 
                             color:
                                 "#64748b",
@@ -1277,9 +1271,9 @@ const Login = () => {
                                 "center",
 
                             color:
-                                "#94a3b8",
+                                "#52617a",
 
-                            fontSize: 12.5,
+                            fontSize: { xs: 11.5, sm: 12.5 },
 
                             mt:
                                 1.5,

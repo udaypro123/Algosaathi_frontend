@@ -6,12 +6,12 @@ import {
   Card,
   CardContent,
   Chip,
-  CircularProgress,
   Grid,
   Stack,
   Typography,
 } from "@mui/material";
 import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
+import Loader from "../../common/Loader";
 import InsertDriveFileOutlinedIcon from "@mui/icons-material/InsertDriveFileOutlined";
 import RouteRoundedIcon from "@mui/icons-material/RouteRounded";
 import {
@@ -57,9 +57,13 @@ const Roadmaps = () => {
   return (
 
     <>
-      <Box className="containerClass" sx={{ pt: { xs: "96px", md: "112px" } }}>
+      <Box className="containerClass" sx={{ pt: 0 }}>
         <Box className="SubContainerClass" sx={{
           mt: "0 !important",
+          width: "95%",
+          maxWidth: 1440,
+          minHeight: "auto",
+          p: { xs: 1.5, sm: 2, md: 3 },
           margin: "0 auto"
         }} >
           {/* Hero */}
@@ -68,9 +72,10 @@ const Roadmaps = () => {
               mb: 3,
               p: { xs: 2.5, md: 4 },
               borderRadius: 4,
-              color: "white",
-              background: "linear-gradient(125deg, #172554, #1d4ed8 58%, #0284c7)",
-              boxShadow: "0 16px 36px rgba(29, 78, 216, 0.18)",
+              color: "var(--global-text)",
+              background: "var(--theme-card-gradient)",
+              border: "1px solid rgba(255,255,255,0.88)",
+              boxShadow: "0 8px 24px rgba(63,83,117,0.09)",
               position: "relative",
               overflow: "hidden",
             }}
@@ -103,13 +108,13 @@ const Roadmaps = () => {
                   border: "1px solid rgba(255,255,255,0.2)",
                 }}
               >
-                <RouteRoundedIcon sx={{ fontSize: 32 }} />
+                <RouteRoundedIcon sx={{ fontSize: 32, color: "var(--theme-accent)" }} />
               </Box>
               <Box>
                 <Typography variant="h4" sx={{ fontWeight: 800, letterSpacing: "-0.03em" }}>
                   Course Roadmaps
                 </Typography>
-                <Typography sx={{ mt: 0.75, maxWidth: 620, color: "rgba(255,255,255,0.82)" }}>
+                <Typography sx={{ mt: 0.75, maxWidth: 620, color: "var(--global-muted)" }}>
                   Browse and download learning guides for your courses.
                 </Typography>
               </Box>
@@ -120,7 +125,7 @@ const Roadmaps = () => {
 
           {loading ? (
             <Box sx={{ display: "flex", justifyContent: "center", py: 8 }}>
-              <CircularProgress />
+              <Loader compact />
             </Box>
           ) : courses.length === 0 ? (
             <Alert severity="info">No courses are available yet.</Alert>
@@ -235,11 +240,7 @@ const Roadmaps = () => {
                                   <Button
                                     size="small"
                                     variant="contained"
-                                    startIcon={
-                                      downloadingId === document.id
-                                        ? <CircularProgress size={16} />
-                                        : <DownloadRoundedIcon />
-                                    }
+                                    startIcon={<DownloadRoundedIcon />}
                                     disabled={downloadingId !== null}
                                     onClick={() => void handleDownload(document)}
                                     sx={{
@@ -251,7 +252,7 @@ const Roadmaps = () => {
                                       boxShadow: "none",
                                     }}
                                   >
-                                    Download
+                                    {downloadingId === document.id ? "Downloading..." : "Download"}
                                   </Button>
                                 </Stack>
                                 {document.description && (

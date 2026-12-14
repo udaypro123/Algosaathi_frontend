@@ -5,7 +5,6 @@ import {
   Button,
   Card,
   CardContent,
-  CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
@@ -16,6 +15,7 @@ import {
   Typography,
 } from "@mui/material";
 import CloudUploadRoundedIcon from "@mui/icons-material/CloudUploadRounded";
+import Loader from "../../common/Loader";
 import AddCircleOutlineRoundedIcon from "@mui/icons-material/AddCircleOutlineRounded";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
@@ -274,9 +274,10 @@ const AdminRoadmapManager = () => {
           mb: 3,
           p: { xs: 2.5, md: 4 },
           borderRadius: 4,
-          color: "white",
-          background: "linear-gradient(125deg, #172554, #1d4ed8 58%, #0284c7)",
-          boxShadow: "0 16px 36px rgba(29, 78, 216, 0.18)",
+          color: "var(--global-text)",
+          background: "var(--theme-card-gradient)",
+          border: "1px solid rgba(255,255,255,0.88)",
+          boxShadow: "0 8px 24px rgba(63,83,117,0.09)",
         }}
       >
         <Box
@@ -307,13 +308,13 @@ const AdminRoadmapManager = () => {
               border: "1px solid rgba(255,255,255,0.2)",
             }}
           >
-            <RouteRoundedIcon sx={{ fontSize: 32 }} />
+            <RouteRoundedIcon sx={{ fontSize: 32, color: "var(--theme-accent)" }} />
           </Box>
           <Box>
             <Typography variant="h4" sx={{ fontWeight: 800, letterSpacing: "-0.03em" }}>
               Roadmap Library
             </Typography>
-            <Typography sx={{ mt: 0.75, maxWidth: 620, color: "rgba(255,255,255,0.82)" }}>
+            <Typography sx={{ mt: 0.75, maxWidth: 620, color: "var(--global-muted)" }}>
               Share helpful course guides with learners. Upload once and make them available to download.
             </Typography>
           </Box>
@@ -354,7 +355,7 @@ const AdminRoadmapManager = () => {
                 type="submit"
                 variant="contained"
                 disabled={courseSaving}
-                startIcon={courseSaving ? <CircularProgress size={18} color="inherit" /> : <AddCircleOutlineRoundedIcon />}
+                startIcon={<AddCircleOutlineRoundedIcon />}
                 sx={{ minWidth: { sm: 180 }, textTransform: "none", fontWeight: 700 }}
               >
                 Add course
@@ -402,9 +403,7 @@ const AdminRoadmapManager = () => {
                         disabled={course.documents.length > 0 || courseSaving || deletingId !== null}
                         onClick={() => void handleDeleteCourse(course)}
                       >
-                        {deletingId === course.id
-                          ? <CircularProgress size={20} color="inherit" />
-                          : <DeleteOutlineRoundedIcon />}
+                        <DeleteOutlineRoundedIcon />
                       </IconButton>
                     </Stack>
                   )}
@@ -528,7 +527,7 @@ const AdminRoadmapManager = () => {
                 <Button
                   type="submit"
                   variant="contained"
-                  startIcon={saving ? <CircularProgress size={18} color="inherit" /> : <CloudUploadRoundedIcon />}
+                  startIcon={<CloudUploadRoundedIcon />}
                   disabled={saving}
                   sx={{
                     minHeight: 46,
@@ -569,7 +568,7 @@ const AdminRoadmapManager = () => {
 
         {loadingDocuments ? (
           <Box sx={{ display: "flex", justifyContent: "center", py: 5 }}>
-            <CircularProgress />
+            <Loader compact />
           </Box>
         ) : courses.length === 0 ? (
           <Alert severity="info">No roadmap documents have been uploaded yet.</Alert>
@@ -624,9 +623,7 @@ const AdminRoadmapManager = () => {
                             disabled={deletingId !== null}
                             onClick={() => void handleDeleteDocument(document)}
                           >
-                            {deletingId === document.id
-                              ? <CircularProgress size={20} color="inherit" />
-                              : <DeleteOutlineRoundedIcon />}
+                            <DeleteOutlineRoundedIcon />
                           </IconButton>
                         </Stack>
                       </Stack>
@@ -695,7 +692,7 @@ const AdminRoadmapManager = () => {
               type="submit"
               variant="contained"
               disabled={saving}
-              startIcon={saving ? <CircularProgress size={16} color="inherit" /> : <EditOutlinedIcon />}
+              startIcon={<EditOutlinedIcon />}
               sx={{ textTransform: "none" }}
             >
               Save changes
@@ -738,7 +735,7 @@ const AdminRoadmapManager = () => {
               type="submit"
               variant="contained"
               disabled={courseSaving}
-              startIcon={courseSaving ? <CircularProgress size={16} color="inherit" /> : <EditOutlinedIcon />}
+              startIcon={<EditOutlinedIcon />}
               sx={{ textTransform: "none" }}
             >
               Save changes

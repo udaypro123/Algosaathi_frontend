@@ -3,14 +3,19 @@ import {
   Paper,
   Typography,
   Stack,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
   Checkbox,
+  List,
+  ListItemButton,
+  ListItemText,
   Slider,
+  IconButton,
+  Tooltip,
+  Collapse,
 } from "@mui/material";
 
 import SchoolIcon from "@mui/icons-material/School";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
@@ -30,7 +35,9 @@ const Courses = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [selectedCourse, setSelectedCourse] = useState<CourseItem | null>(null);
-  const [expandedChapter, setExpandedChapter] = useState<string | false>(false);
+  const [selectedTopics, setSelectedTopics] = useState<Record<string, number>>({});
+  const [topicsDrawerOpen, setTopicsDrawerOpen] = useState(true);
+  const [collapsedChapters, setCollapsedChapters] = useState<Record<string, boolean>>({});
   const [completedChapters, setCompletedChapters] = useState<Record<string, boolean>>({});
   // const [completedTopics, setCompletedTopics] = useState<Record<string, boolean>>({});
 
@@ -58,13 +65,7 @@ const Courses = () => {
 
   const handleCourseSelect = (course: CourseItem) => {
     setSelectedCourse(course);
-    setExpandedChapter(false);
   };
-
-  const handleChapterChange =
-    (panel: string) => (_event: React.SyntheticEvent, isExpanded: boolean) => {
-      setExpandedChapter(isExpanded ? panel : false);
-    };
 
   const chapters = useMemo(
     () => selectedCourse?.chapters ?? [],
@@ -132,8 +133,9 @@ const Courses = () => {
             textAlign: "center",
             width: "95%",
             margin: "0 auto",
-            color: "#fff",
-            background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
+            color: "var(--global-text)",
+            background: "var(--theme-card-gradient)",
+            border: "1px solid rgba(255,255,255,0.88)",
           }}
         >
 
@@ -171,7 +173,7 @@ const Courses = () => {
         >
           {loading ? (
             <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", py: 6 }}>
-              <Loader />
+              <Loader compact />
             </Box>
           ) : error ? (
             <Typography sx={{ color: "error.main", textAlign: "center", py: 4 }}>
@@ -179,7 +181,7 @@ const Courses = () => {
             </Typography>
           ) : (
             <>
-              <Box sx={{ maxWidth: { xs: "100%", md: "50%" } }}>
+              <Box>
                 <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 0.5 }}>
                   Choose a course to start learning
                 </Typography>
@@ -187,13 +189,15 @@ const Courses = () => {
                   Select a course to view its learning content.
                 </Typography>
                 {courses.length ? (
-                  <Stack spacing={1.5}>
+                  <Stack spacing={1.5} sx={{ alignItems: "flex-start" }}>
                     {courses.map((course) => (
                       <Paper
                         key={course._id}
                         variant="outlined"
                         sx={{
                           p: 2,
+                          width: "fit-content",
+                          maxWidth: "100%",
                           borderRadius: 2,
                           cursor: "pointer",
                           border: "1px solid",
@@ -203,7 +207,7 @@ const Courses = () => {
                           "&:hover": {
                             borderColor: "primary.main",
                             bgcolor: "primary.main",
-                            color: "#fff",
+                            color: "var(--global-text)",
                             "& .course-chapter-count, & .course-access-icon": {
                               color: "rgba(255,255,255,0.9)",
                             },
@@ -252,10 +256,7 @@ const Courses = () => {
 
               {selectedCourse && (
                 <Box>
-                  <Typography variant="h6" sx={{ fontWeight: 700, mt: 4, mb: 2 }}>
-                    Course Content
-                  </Typography>
-                  <Box sx={{ mb: 3 }}>
+                  <Box sx={{ mt: 4, mb: 3 }}>
                     <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1 }}>
                       {selectedCourse.courseName} Progress
                     </Typography>
@@ -272,28 +273,7 @@ const Courses = () => {
                     </Stack>
                   </Box>
 
-                  <Accordion defaultExpanded sx={{ boxShadow: "0px 5px 5px #dee0e0", border: "1px solid", borderColor: "divider", borderRadius: "12px !important", "&:before": { display: "none" }, "&.Mui-expanded": { margin: 0 } }}>
-                    <AccordionSummary
-                      expandIcon={<ExpandMoreIcon />}
-                      sx={{
-                        px: 2,
-                        py: 1,
-                        "& .MuiAccordionSummary-content": {
-                          alignItems: "center",
-                          gap: 1,
-                        },
-                      }}
-                    >
-                      <Box>
-                        <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-                          Course Content
-                        </Typography>
-                        <Typography variant="caption" sx={{ color: "text.secondary" }}>
-                          {selectedCourse?.courseName ?? "Select a course"}
-                        </Typography>
-                      </Box>
-                    </AccordionSummary>
-                    <AccordionDetails sx={{ px: 2, pb: 2, pt: 0 }}>
+                  <Box>
                       {chapters.length === 0 ? (
                         <Typography sx={{ color: "text.secondary" }}>
                           No chapters available for this course.
@@ -303,15 +283,22 @@ const Courses = () => {
                           sx={{
                             maxHeight: { xs: "65vh", md: "70vh" },
                             overflowY: "auto",
-                            pr: 1,
+                            pr: { xs: 0, md: 1 },
                             overscrollBehavior: "contain",
+                            scrollbarWidth: "none",
+                            msOverflowStyle: "none",
+                            "&::-webkit-scrollbar": {
+                              display: "none",
+                            },
                           }}
                         >
                           <Stack spacing={1.5}>
                             {chapters.map((chapter, index) => {
-                              const panelId = `chapter-panel-${index}`;
-                              const isExpanded = expandedChapter === panelId;
                               const complete = isChapterComplete(index);
+                              const chapterKey = `${courseKey}-${index}`;
+                              const isChapterCollapsed = collapsedChapters[chapterKey] ?? false;
+                              const topicSelectionKey = `${courseKey}-${index}`;
+                              const selectedTopicIndex = selectedTopics[topicSelectionKey] ?? 0;
 
                               return (
                                 <Box
@@ -329,7 +316,7 @@ const Courses = () => {
                                   <Box
                                     sx={{
                                       display: "flex",
-                                      alignItems: "flex-start",
+                                      alignItems: "center",
                                       justifyContent: "center",
                                       pt: 2,
                                       pl: 1,
@@ -341,53 +328,171 @@ const Courses = () => {
                                       onChange={() => toggleChapterComplete(index)}
                                       icon={<RadioButtonUncheckedIcon fontSize="small" />}
                                       checkedIcon={<CheckCircleIcon fontSize="small" />}
-                                      sx={{ p: 0.5, mt: 3 }}
+                                      sx={{ p: 0.5, mt: 0 }}
                                     />
                                   </Box>
 
-                                  <Accordion
-                                    expanded={isExpanded}
-                                    onChange={handleChapterChange(panelId)}
+                                  <Box
                                     sx={{
                                       flex: 1,
-                                      boxShadow: "none",
-                                      border: "none",
-                                      borderRadius: "12px !important",
-                                      "&:before": {
-                                        display: "none",
-                                      },
-                                      "&.Mui-expanded": {
-                                        margin: 0,
-                                      },
+                                      minWidth: 0,
+                                      p: { xs: 1.5, md: 2 },
                                     }}
                                   >
-                                    <AccordionSummary
-                                      expandIcon={<ExpandMoreIcon />}
+                                    <Box
                                       sx={{
-                                        px: 1,
-                                        py: 1,
-                                        minHeight: 56,
-                                        "& .MuiAccordionSummary-content": {
-                                          alignItems: "center",
-                                          gap: 1,
-                                        },
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "space-between",
+                                        gap: 1,
+                                        mb: isChapterCollapsed ? 0 : 2,
                                       }}
                                     >
-                                      <Box sx={{ flex: 1 }}>
-                                        <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-                                          {chapter.title}
-                                        </Typography>
-                                        <Typography
-                                          variant="caption"
-                                          sx={{ color: "text.secondary", display: { xs: "none", md: "block" } }}
+                                      <Typography
+                                        variant="subtitle1"
+                                        sx={{ fontWeight: 700, color: "text.primary", lineHeight: 1.4 }}
+                                      >
+                                        {chapter.title}
+                                      </Typography>
+                                      <Tooltip title={isChapterCollapsed ? "Expand chapter" : "Collapse chapter"}>
+                                        <IconButton
+                                          size="small"
+                                          aria-label={isChapterCollapsed ? `Expand ${chapter.title}` : `Collapse ${chapter.title}`}
+                                          aria-expanded={!isChapterCollapsed}
+                                          onClick={() =>
+                                            setCollapsedChapters((previous) => ({
+                                              ...previous,
+                                              [chapterKey]: !isChapterCollapsed,
+                                            }))
+                                          }
+                                          sx={{
+                                            border: "1px solid",
+                                            borderColor: "divider",
+                                            borderRadius: 1.5,
+                                          }}
                                         >
-                                          {chapter.description}
-                                        </Typography>
-                                      </Box>
-                                    </AccordionSummary>
-                                    <AccordionDetails sx={{ px: 1, pb: 2, pt: 0 }}>
-                                      <Stack spacing={2.5} sx={{ pl: 0, m: 0 }}>
+                                          <ExpandMoreIcon
+                                            sx={{
+                                              transform: isChapterCollapsed ? "rotate(0deg)" : "rotate(180deg)",
+                                              transition: "transform 180ms ease",
+                                            }}
+                                          />
+                                        </IconButton>
+                                      </Tooltip>
+                                    </Box>
+                                    <Collapse in={!isChapterCollapsed} timeout="auto" unmountOnExit>
+                                      <Typography
+                                        variant="body2"
+                                        sx={{
+                                          color: "#334155",
+                                          fontSize: "0.95rem",
+                                          lineHeight: 1.65,
+                                          mb: 2,
+                                        }}
+                                      >
+                                        {chapter.description}
+                                      </Typography>
+                                      <Stack
+                                        direction="row"
+                                        spacing={2}
+                                        sx={{
+                                          alignItems: "flex-start",
+                                          display: "grid",
+                                          gridTemplateColumns: {
+                                            xs: "minmax(0, 1fr)",
+                                            md: topicsDrawerOpen ? "240px minmax(0, 1fr)" : "40px minmax(0, 1fr)",
+                                          },
+                                        }}
+                                      >
+                                        <Box sx={{ minWidth: 0, width: topicsDrawerOpen ? "100%" : 40 }}>
+                                          <Box
+                                            sx={{
+                                              display: "flex",
+                                              alignItems: "center",
+                                              justifyContent: topicsDrawerOpen ? "space-between" : "center",
+                                              mb: topicsDrawerOpen ? 1 : 0,
+                                            }}
+                                          >
+                                            {topicsDrawerOpen && (
+                                              <Typography variant="subtitle2" sx={{ fontWeight: 700, color: "text.secondary" }}>
+                                                Topics
+                                              </Typography>
+                                            )}
+                                            <Tooltip title={topicsDrawerOpen ? "Hide topics" : "Show topics"}>
+                                              <IconButton
+                                                size="small"
+                                                aria-label={topicsDrawerOpen ? "Hide topics" : "Show topics"}
+                                                onClick={() => setTopicsDrawerOpen((open) => !open)}
+                                                sx={{
+                                                  border: "1px solid",
+                                                  borderColor: "divider",
+                                                  borderRadius: 1.5,
+                                                }}
+                                              >
+                                                {topicsDrawerOpen ? <ChevronLeftIcon /> : <ChevronRightIcon />}
+                                              </IconButton>
+                                            </Tooltip>
+                                          </Box>
+                                          {topicsDrawerOpen && (
+                                            <List
+                                              disablePadding
+                                              sx={{
+                                                border: "1px solid",
+                                                borderColor: "divider",
+                                                borderRadius: 2.5,
+                                                overflow: "hidden",
+                                                bgcolor: "background.paper",
+                                              }}
+                                            >
+                                              {chapter.topics.map((topic, topicIndex) => (
+                                                <ListItemButton
+                                                  key={topic._id ?? `${topic.title}-${topicIndex}`}
+                                                  selected={selectedTopicIndex === topicIndex}
+                                                  onClick={() =>
+                                                    setSelectedTopics((previous) => ({
+                                                      ...previous,
+                                                      [topicSelectionKey]: topicIndex,
+                                                    }))
+                                                  }
+                                                  sx={{
+                                                    py: 1.25,
+                                                    borderBottom: topicIndex < chapter.topics.length - 1 ? "1px solid" : "none",
+                                                    borderColor: "divider",
+                                                    "&.Mui-selected": {
+                                                      bgcolor: "rgba(25, 118, 210, 0.1)",
+                                                      color: "primary.contrastText",
+                                                      borderLeft: "3px solid",
+                                                      borderLeftColor: "primary.main",
+                                                    },
+                                                    "&.Mui-selected:hover": {
+                                                      bgcolor: "rgba(25, 118, 210, 0.16)",
+                                                    },
+                                                  }}
+                                                >
+                                                  <ListItemText
+                                                    primary={
+                                                      <Typography
+                                                        component="span"
+                                                        variant="body2"
+                                                        sx={{
+                                                          color: selectedTopicIndex === topicIndex ? "primary.dark" : "text.primary",
+                                                          fontWeight: selectedTopicIndex === topicIndex ? 700 : 500,
+                                                          lineHeight: 1.45,
+                                                        }}
+                                                      >
+                                                        {topic.title}
+                                                      </Typography>
+                                                    }
+                                                  />
+                                                </ListItemButton>
+                                              ))}
+                                            </List>
+                                          )}
+                                        </Box>
+                                        <Box sx={{ minWidth: 0, width: "100%" }}>
                                         {chapter.topics.map((topic, topicIndex) => {
+                                          if (topicIndex !== selectedTopicIndex) return null;
+
                                           const topicComplete = undefined;
 
                                           return (
@@ -399,19 +504,20 @@ const Courses = () => {
                                                     sx={{
                                                       fontWeight: 700,
                                                       color: "#fff",
-                                                      lineHeight: 1.6,
-                                                      minHeight: 24,
-                                                      px: 1.5,
-                                                      py: 0.75,
-                                                      borderRadius: 1,
-                                                      background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
-                                                      display: "inline-block",
+                                                      lineHeight: 1.4,
+                                                      px: 1.75,
+                                                      py: 1,
+                                                      borderRadius: 1.5,
+                                                      background: "rgba(37,99,235,0.07)",
+                                                      border: "1px solid rgba(37,99,235,0.12)",
+                                                      display: "block",
+                                                      mb: 1.5,
                                                     }}
                                                   >
                                                     {topic.title}
                                                   </Typography>
 
-                                                  <Box sx={{ mt: 1.5, p: 2, borderRadius: 1.5, bgcolor: "rgba(248, 250, 252, 0.8)", border: "1px solid", borderColor: "divider" }}>
+                                                  <Box sx={{ p: { xs: 1.5, md: 2 }, borderRadius: 2, bgcolor: "rgba(248, 250, 252, 0.8)", border: "1px solid", borderColor: "divider" }}>
                                                     {topic.contentBlocks.map((block, blockIndex) => {
                                                       if (block.type === "text") {
                                                         const isHtml = block.format === "html";
@@ -428,7 +534,9 @@ const Courses = () => {
                                                                 p: 1,
                                                                 borderRadius: 1,
                                                                 whiteSpace: "pre-wrap",
-                                                                fontFamily: "monospace",
+                                                                fontFamily: "inherit",
+                                                                fontSize: "1rem",
+                                                                color: "text.primary",
                                                                 "& mark": {
                                                                   backgroundColor: "#fef08a",
                                                                   color: "#713f12",
@@ -443,13 +551,14 @@ const Courses = () => {
 
                                                         const blockStyle: React.CSSProperties = {
                                                           textDecoration: topicComplete ? "line-through" : "none",
-                                                          lineHeight: 1.8,
-                                                          minHeight: 40,
+                                                          lineHeight: 1.75,
                                                           marginBottom: 12,
                                                           padding: 8,
                                                           borderRadius: 4,
                                                           whiteSpace: "pre-wrap",
-                                                          fontFamily: "monospace",
+                                                          fontFamily: "inherit",
+                                                          fontSize: "1rem",
+                                                          color: "#334155",
                                                         };
 
                                                         if (block.textColor) {
@@ -550,17 +659,17 @@ const Courses = () => {
                                             </Box>
                                           );
                                         })}
+                                        </Box>
                                       </Stack>
-                                    </AccordionDetails>
-                                  </Accordion>
+                                    </Collapse>
+                                  </Box>
                                 </Box>
                               );
                             })}
                           </Stack>
                         </Box>
                       )}
-                    </AccordionDetails>
-                  </Accordion>
+                  </Box>
                 </Box>
               )}
 

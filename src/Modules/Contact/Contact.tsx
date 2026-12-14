@@ -69,15 +69,16 @@ const Contact = () => {
       }}
     >
       <Paper
+        className="theme-gradient-card"
         elevation={0}
         sx={{
           position: "relative",
           overflow: "hidden",
           borderRadius: { xs: 4, md: 6 },
           p: { xs: 3, sm: 5, md: 7 },
-          color: "#fff",
-          background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
-          boxShadow: "0 25px 70px rgba(7,93,126,0.28)",
+          color: "var(--global-text)",
+          background: "var(--theme-card-gradient)",
+          boxShadow: "0 8px 24px rgba(63, 83, 117, 0.09)",
         }}
       >
         <Box
@@ -86,7 +87,7 @@ const Contact = () => {
             width: 280,
             height: 280,
             borderRadius: "50%",
-            background: "rgba(255,255,255,0.07)",
+            background: "rgba(37,99,235,0.06)",
             top: -130,
             right: -80,
           }}
@@ -97,7 +98,7 @@ const Contact = () => {
             width: 180,
             height: 180,
             borderRadius: "50%",
-            background: "rgba(255,255,255,0.05)",
+            background: "rgba(32,168,232,0.05)",
             bottom: -90,
             left: -50,
           }}
@@ -115,9 +116,9 @@ const Contact = () => {
                 label="Available for opportunities"
                 sx={{
                   width: "fit-content",
-                  color: "#fff",
-                  bgcolor: "rgba(255,255,255,0.1)",
-                  border: "1px solid rgba(255,255,255,0.18)",
+                  color: "var(--global-text)",
+                  bgcolor: "rgba(255,255,255,0.62)",
+                  border: "1px solid rgba(37,99,235,0.14)",
                   backdropFilter: "blur(10px)",
                   fontWeight: 600,
                   "& .MuiChip-icon": { ml: 1 },
@@ -136,7 +137,7 @@ const Contact = () => {
                   Let&apos;s build
                   <br />
                   something
-                  <Box component="span" sx={{ display: "block", color: "#bcefff" }}>
+                  <Box component="span" sx={{ display: "block", color: "var(--theme-accent)" }}>
                     meaningful.
                   </Box>
                 </Typography>
@@ -147,7 +148,7 @@ const Contact = () => {
                   maxWidth: 580,
                   fontSize: { xs: "1rem", md: "1.1rem" },
                   lineHeight: 1.8,
-                  color: "rgba(255,255,255,0.82)",
+                  color: "var(--global-muted)",
                 }}
               >
                 Have a project, collaboration idea, or an exciting opportunity? Let&apos;s connect and turn your idea into something impactful.
@@ -169,11 +170,11 @@ const Contact = () => {
                     fontWeight: 700,
                     textTransform: "none",
                     fontSize: "1rem",
-                    boxShadow: "0 10px 30px rgba(0,0,0,0.15)",
+                    boxShadow: "0 5px 12px rgba(37,99,235,0.2)",
                     "&:hover": {
                       bgcolor: "#f5fbfd",
                       transform: "translateY(-3px)",
-                      boxShadow: "0 15px 35px rgba(0,0,0,0.2)",
+                      boxShadow: "0 7px 16px rgba(37,99,235,0.24)",
                     },
                     transition: "0.3s",
                   }}
@@ -216,10 +217,10 @@ const Contact = () => {
                   maxWidth: 360,
                   p: 3,
                   borderRadius: 5,
-                  background: "rgba(255,255,255,0.11)",
-                  border: "1px solid rgba(255,255,255,0.18)",
+                  background: "rgba(255,255,255,0.58)",
+                  border: "1px solid rgba(255,255,255,0.9)",
                   backdropFilter: "blur(20px)",
-                  color: "#fff",
+                  color: "var(--global-text)",
                 }}
               >
                 <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
@@ -235,7 +236,7 @@ const Contact = () => {
                         bgcolor: "#fff",
                         color: "#075d7e",
                         border: "5px solid rgba(255,255,255,0.18)",
-                        boxShadow: "0 15px 40px rgba(0,0,0,0.18)",
+                        boxShadow: "0 5px 14px rgba(63,83,117,0.12)",
                       }}
                     >
                       U
@@ -245,18 +246,18 @@ const Contact = () => {
                       Uday Chauhan
                     </Typography>
 
-                    <Typography sx={{ mt: 0.5, color: "rgba(255,255,255,0.72)" }}>
+                    <Typography sx={{ mt: 0.5, color: "var(--global-muted)" }}>
                       Full Stack Developer
                     </Typography>
                   </Box>
 
-                  <Divider sx={{ borderColor: "rgba(255,255,255,0.14)" }} />
+                  <Divider sx={{ borderColor: "rgba(95,119,157,0.18)" }} />
 
                   <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
                     <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-                      <LocationOnIcon sx={{ color: "#bcefff" }} />
+                      <LocationOnIcon sx={{ color: "var(--theme-accent)" }} />
                       <Box>
-                        <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.55)" }}>
+                        <Typography variant="caption" sx={{ color: "var(--global-muted)" }}>
                           Based in
                         </Typography>
                         <Typography sx={{ fontWeight: 600 }}>India</Typography>
@@ -264,9 +265,9 @@ const Contact = () => {
                     </Box>
 
                     <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-                      <RocketLaunchIcon sx={{ color: "#bcefff" }} />
+                      <RocketLaunchIcon sx={{ color: "var(--theme-accent)" }} />
                       <Box>
-                        <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.55)" }}>
+                        <Typography variant="caption" sx={{ color: "var(--global-muted)" }}>
                           Focus
                         </Typography>
                         <Typography sx={{ fontWeight: 600 }}>Software &amp; Product Development</Typography>
@@ -286,13 +287,13 @@ const Contact = () => {
                         sx={{
                           width: 48,
                           height: 48,
-                          color: "#fff",
-                          bgcolor: "rgba(255,255,255,0.09)",
-                          border: "1px solid rgba(255,255,255,0.13)",
+                          color: "var(--theme-accent)",
+                          bgcolor: "rgba(255,255,255,0.62)",
+                          border: "1px solid rgba(37,99,235,0.14)",
                           transition: "0.3s",
                           "&:hover": {
-                            bgcolor: "#fff",
-                            color: "#075d7e",
+                            bgcolor: "rgba(37,99,235,0.08)",
+                            color: "var(--theme-accent)",
                             transform: "translateY(-5px)",
                           },
                         }}
@@ -322,7 +323,7 @@ const Contact = () => {
           <Box>
             <Typography
               sx={{
-                color: "#075d7e",
+                color: "var(--theme-accent)",
                 fontWeight: 700,
                 fontSize: "0.9rem",
                 letterSpacing: 1.5,
@@ -397,7 +398,7 @@ const Contact = () => {
                       sx={{
                         display: "block",
                         fontWeight: 700,
-                        color: "#075d7e",
+                        color: "var(--theme-accent)",
                         overflow: "hidden",
                         textOverflow: "ellipsis",
                         whiteSpace: "nowrap",
@@ -422,9 +423,9 @@ const Contact = () => {
           mt: { xs: 5, md: 7 },
           p: { xs: 3.5, md: 5 },
           borderRadius: 5,
-          color: "#fff",
-          background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
-          boxShadow: "0 20px 55px rgba(7,93,126,0.2)",
+          color: "var(--global-text)",
+          background: "var(--theme-card-gradient)",
+          boxShadow: "0 8px 24px rgba(63, 83, 117, 0.09)",
         }}
       >
         <Box
@@ -433,7 +434,7 @@ const Contact = () => {
             width: 220,
             height: 220,
             borderRadius: "50%",
-            background: "rgba(255,255,255,0.06)",
+            background: "rgba(37,99,235,0.06)",
             right: -70,
             top: -100,
           }}
@@ -455,7 +456,7 @@ const Contact = () => {
               Have something exciting in mind?
             </Typography>
 
-            <Typography sx={{ color: "rgba(255,255,255,0.75)", maxWidth: 650, lineHeight: 1.7 }}>
+            <Typography sx={{ color: "var(--global-muted)", maxWidth: 650, lineHeight: 1.7 }}>
               Whether it&apos;s a new product, software project, collaboration, or opportunity, let&apos;s make it happen.
             </Typography>
           </Box>
@@ -470,8 +471,8 @@ const Contact = () => {
               px: 3,
               py: 1.5,
               borderRadius: 3,
-              bgcolor: "#fff",
-              color: "#075d7e",
+              bgcolor: "var(--theme-gradient)",
+              color: "#fff",
               fontWeight: 700,
               textTransform: "none",
               "&:hover": {

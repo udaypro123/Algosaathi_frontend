@@ -271,8 +271,9 @@ const AdminTemplateManager = () => {
                             sx={{
                                 p: 3,
                                 borderRadius: 4,
-                                background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
-                                color: "#fff",
+                                background: "var(--theme-card-gradient)",
+                                color: "var(--global-text)",
+                                border: "1px solid rgba(255,255,255,0.88)",
                             }}
                         >
                             <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ justifyContent: "space-between" }}>
@@ -343,15 +344,15 @@ const AdminTemplateManager = () => {
                         >
                             <DialogTitle
                                 sx={{
-                                    background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
-                                    color: "#fff",
+                                    background: "var(--theme-card-gradient)",
+                                    color: "var(--global-text)",
                                     fontWeight: 700,
                                     display: "flex",
                                     alignItems: "center",
                                     gap: 1,
                                 }}
                             >
-                                <CloudUploadIcon sx={{ color: "#fff" }} />
+                                <CloudUploadIcon sx={{ color: "var(--theme-accent)" }} />
                                 {editingId ? "Edit Template" : "Add New Template"}
                             </DialogTitle>
 

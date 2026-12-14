@@ -1,4 +1,4 @@
-import  { useEffect, useState } from "react";
+import  { useEffect, useRef, useState } from "react";
 import {
     // Avatar,
     Badge,
@@ -10,6 +10,7 @@ import {
     Paper,
     Stack,
     Typography,
+    ButtonBase,
 } from "@mui/material";
 
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
@@ -28,8 +29,12 @@ import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import NotificationsActiveOutlinedIcon from "@mui/icons-material/NotificationsActiveOutlined";
 
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useOutletContext } from "react-router-dom";
 import { getAllUsers } from "../api/api";
+import type {
+    DashboardNotification,
+    DashboardOutletContext,
+} from "../../../layOut/DashboardLayout";
 
 import "../css/UserDashboard.css";
 import PostCard from "../../../common/PostCard";
@@ -79,41 +84,6 @@ const posts = [
         likes: 32,
         comments: 11,
         src:"https://plus.unsplash.com/premium_photo-1663945779222-83acecbd856c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-    },
-];
-
-const notifications = [
-    {
-        id: 1,
-        title: "New announcement posted",
-        description: "AlgoSaathi Admin shared a new announcement.",
-        time: "10 min ago",
-        type: "announcement",
-        unread: true,
-    },
-    {
-        id: 2,
-        title: "Community update",
-        description: "There is a new update from the community team.",
-        time: "1 hour ago",
-        type: "community",
-        unread: true,
-    },
-    {
-        id: 3,
-        title: "Complaint status updated",
-        description: "Your complaint has received a new update.",
-        time: "3 hours ago",
-        type: "complaint",
-        unread: false,
-    },
-    {
-        id: 4,
-        title: "New resources available",
-        description: "New resources have been added to the platform.",
-        time: "Yesterday",
-        type: "resource",
-        unread: false,
     },
 ];
 
@@ -217,7 +187,7 @@ const useUserCount = () => {
    NOTIFICATION ICON
 ------------------------------------------------------- */
 
-const NotificationTypeIcon = ({ type }: { type: any }) => {
+const NotificationTypeIcon = ({ type }: { type: DashboardNotification["type"] }) => {
     if (type === "announcement") {
         return <CampaignOutlinedIcon />;
     }
@@ -238,17 +208,27 @@ const NotificationTypeIcon = ({ type }: { type: any }) => {
    NOTIFICATION CARD
 ------------------------------------------------------- */
 
-const NotificationItem = ({ notification }: { notification: any }) => {
+const NotificationItem = ({
+    notification,
+    onRead,
+}: {
+    notification: DashboardNotification;
+    onRead: (notificationId: number) => void;
+}) => {
     return (
-        <Box className={`notification-item ${notification.unread ? "unread" : ""}`}>
+        <ButtonBase
+            className={`notification-item ${notification.unread ? "unread" : ""}`}
+            onClick={() => onRead(notification.id)}
+            aria-label={`${notification.title}${notification.unread ? ", unread" : ""}`}
+        >
             <Box className="notification-icon">
                 <NotificationTypeIcon type={notification?.type} />
             </Box>
 
             <Box className="notification-content">
                 <Stack
-                    sx={{ direction: "row", justifyContent: "space-between", alignItems: "center", gap: 1 }}
-
+                    direction="row"
+                    sx={{ justifyContent: "space-between", alignItems: "center", gap: 1 }}
                 >
                     <Typography className="notification-title">
                         {notification.title}
@@ -264,14 +244,15 @@ const NotificationItem = ({ notification }: { notification: any }) => {
                 </Typography>
 
                 <Stack
-                    sx={{ direction: "row", justifyContent: "flex-start", alignItems: "center", gap: 1 }}
+                    direction="row"
+                    sx={{ justifyContent: "flex-start", alignItems: "center", gap: 1 }}
                     className="notification-time"
                 >
                     <AccessTimeIcon />
                     {notification.time}
                 </Stack>
             </Box>
-        </Box>
+        </ButtonBase>
     );
 };
 
@@ -281,14 +262,31 @@ const NotificationItem = ({ notification }: { notification: any }) => {
 
 const UserDashboard = () => {
     const navigate = useNavigate();
+    const location = useLocation();
+    const notificationsRef = useRef<HTMLDivElement>(null);
+    const {
+        notifications,
+        markNotificationRead,
+        markAllNotificationsRead,
+    } = useOutletContext<DashboardOutletContext>();
     const { displayUsers, loadingUsers } = useUserCount();
+    const [showAllNotifications, setShowAllNotifications] = useState(false);
+    const unreadNotificationCount = notifications.filter(
+        (notification) => notification.unread
+    ).length;
+
+    useEffect(() => {
+        if (location.hash === "#notifications") {
+            notificationsRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+    }, [location.hash]);
 
     const handleComplaint = () => {
         navigate("/complaint");
     };
 
     const handleNotifications = () => {
-        console.log("Open notifications");
+        notificationsRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     };
 
     const handleQuickAccess = (title: any) => {
@@ -342,8 +340,9 @@ const UserDashboard = () => {
                         <IconButton
                             className="notification-button"
                             onClick={handleNotifications}
+                            aria-label={`Jump to notifications, ${unreadNotificationCount} unread`}
                         >
-                            <Badge badgeContent={2} color="error">
+                            <Badge badgeContent={unreadNotificationCount} color="error" invisible={unreadNotificationCount === 0}>
                                 <NotificationsNoneIcon />
                             </Badge>
                         </IconButton>
@@ -460,12 +459,13 @@ const UserDashboard = () => {
 
                     {/* ================= NOTIFICATIONS ================= */}
 
-                    <Box className="notifications-section">
+                    <Box className="notifications-section" id="notifications" ref={notificationsRef}>
 
                         <Paper className="notifications-card" elevation={0}>
 
                             <Stack
-                                sx={{ direction: "row", justifyContent: "space-between", alignItems: "center",boxShadow: "0px 4px 3px rgba(9, 4, 113, 0.77)",}}
+                                direction="row"
+                                sx={{ justifyContent: "space-between", alignItems: "center" }}
                                 className="notifications-header"
                             >
                                 <Box>
@@ -478,28 +478,43 @@ const UserDashboard = () => {
                                     </Typography>
                                 </Box>
 
-                                <IconButton className="notification-header-icon">
-                                    <NotificationsNoneIcon />
-                                </IconButton>
+                                <Button
+                                    size="small"
+                                    onClick={markAllNotificationsRead}
+                                    disabled={unreadNotificationCount === 0}
+                                >
+                                    Mark all read
+                                </Button>
                             </Stack>
 
                             <Divider />
 
                             <Box className="notifications-list">
-                                {notifications?.map((notification: any) => (
+                                {notifications.length === 0 ? (
+                                    <Typography sx={{ p: 2, color: "var(--global-muted)" }}>
+                                        You are all caught up.
+                                    </Typography>
+                                ) : (
+                                    notifications
+                                        .slice(0, showAllNotifications ? notifications.length : 3)
+                                        .map((notification) => (
                                     <NotificationItem
                                         key={notification.id}
                                         notification={notification}
+                                        onRead={markNotificationRead}
                                     />
-                                ))}
+                                        ))
+                                )}
                             </Box>
 
                             <Button
                                 fullWidth
                                 className="notification-view-btn"
                                 endIcon={<ArrowForwardIcon />}
+                                onClick={() => setShowAllNotifications((showAll) => !showAll)}
+                                disabled={notifications.length <= 3}
                             >
-                                View all notifications
+                                {showAllNotifications ? "Show fewer notifications" : "View all notifications"}
                             </Button>
 
                         </Paper>

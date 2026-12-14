@@ -12,12 +12,13 @@ const Footer = () => {
 
     return (
         <Box
+            className="app-footer"
             component="footer"
             sx={{
                 position: "relative",
                 overflow: "hidden",
-                color: "#fff",
-                background: "linear-gradient(90deg, rgba(0, 0, 82, 1) 0%, rgba(25, 25, 158, 1) 60%, rgba(0, 0, 82, 1) 100%)",
+                color: "var(--global-text)",
+                background: "transparent",
                 // borderRadius: "32px 32px 0 0",
             }}
         >
@@ -42,7 +43,7 @@ const Footer = () => {
                     width: 250,
                     height: 250,
                     borderRadius: "50%",
-                    background: "rgba(99, 102, 241, 0.08)",
+                    background: "rgba(37, 99, 235, 0.06)",
                     filter: "blur(80px)",
                     bottom: -150,
                     left: -80,
@@ -72,20 +73,14 @@ const Footer = () => {
                     }}
                 >
                     {/* Brand Section */}
-                    <Box>
-                        <Typography
-                            sx={{
-                                fontSize: {
-                                    xs: 28,
-                                    md: 34,
-                                },
-                                fontWeight: 800,
-                                letterSpacing: "-1px",
-                                mb: 2,
-                            }}
-                        >
-                            ✦ Algo<span style={{ color: "#ea580c" }}>Saathi</span>
-                        </Typography>
+                    <Box className="app-footer__card">
+                        <Box
+                            component="img"
+                            src="/logo.png"
+                            alt="AlgoSaathi"
+                            className="app-brand-logo"
+                            sx={{ width: 72, height: 72, mb: 2 }}
+                        />
 
                         <Typography
                             sx={{
@@ -114,7 +109,7 @@ const Footer = () => {
                     </Box>
 
                     {/* Explore Section */}
-                    <Box>
+                    <Box className="app-footer__card">
                         <Typography
                             sx={{
                                 fontSize: 18,
@@ -149,7 +144,7 @@ const Footer = () => {
                     </Box>
 
                     {/* Contact Section */}
-                    <Box>
+                    <Box className="app-footer__card">
                         <Typography
                             sx={{
                                 fontSize: 16,
@@ -212,6 +207,7 @@ const Footer = () => {
 
                 {/* Bottom Footer */}
                 <Box
+                    className="app-footer__bottom-card"
                     sx={{
                         display: "flex",
                         alignItems: "center",
